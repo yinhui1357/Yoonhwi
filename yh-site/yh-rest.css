@@ -103,3 +103,11 @@ html.yh-w-mo #header .top h1 img{margin-top:27px!important;}
 html.yh-w-mo #yh-weather-widget{left:40px!important;width:62px!important;height:80px!important;}
 html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:58px!important;height:58px!important;}
 }
+
+/* ==== 2026-12-30 hotfix: never hide winter snow except rain/thunder; single BGM icon ==== */
+html.yh-winter.yh-wfx-on.yh-wfx-wind #yh-snow-v2-canvas,html.yh-winter.yh-wfx-nomotion #yh-snow-v2-canvas{display:block!important;}
+html.yh-wfx-on.yh-wfx-rain #yh-snow-v2-canvas,html.yh-wfx-on.yh-wfx-thunder #yh-snow-v2-canvas{display:none!important;}
+#yh-bgm-toggle .yh-btg-p{display:block!important;}
+#yh-bgm-toggle .yh-btg-s{display:none!important;}
+#yh-bgm-toggle.yh-on .yh-btg-p{display:none!important;}
+#yh-bgm-toggle.yh-on .yh-btg-s{display:block!important;}
