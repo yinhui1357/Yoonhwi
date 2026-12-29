@@ -83,3 +83,10 @@ html.yh-capsule-pc #header .xans-layout-statelogoff.lato>li>div.xans-layout-orde
 @media (min-width:1024px){
 section.yh-craft{max-width:none;width:100%;padding:6px 24px 30px;}
 }
+
+/* ==== 2026-12-30 steering: mobile weather icon bigger (58px) + header 82px ==== */
+html.yh-w-mo #header .top{height:82px!important;}
+html.yh-w-mo #header .top h1 img{margin-top:26px!important;}
+html.yh-w-mo #yh-weather-widget{left:58px!important;width:60px!important;height:78px!important;}
+html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:58px!important;height:58px!important;}
+html.yh-w-mo #yh-weather-temp{font-size:12.5px!important;margin-top:-2px!important;line-height:1.05!important;}
