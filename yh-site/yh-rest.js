@@ -43,8 +43,8 @@
   var reduce = false;
   try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
   var ICON = 'https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@main/weather-icons/';
-  var TYPES = ['snow', 'rain', 'thunder', 'wind', 'sakura', 'sun', 'leaf'];
-  var KOR = { snow: '눈', rain: '비', thunder: '천둥번개', wind: '바람', sakura: '봄 벚꽃', sun: '맑은 햇살', leaf: '가을 단풍' };
+  var TYPES = ['snow', 'rain', 'thunder', 'wind', 'sakura', 'sun', 'leaf', 'partly_cloudy', 'cloudy'];
+  var KOR = { snow: '눈', rain: '비', thunder: '천둥번개', wind: '바람', sakura: '봄 벚꽃', sun: '맑은 햇살', leaf: '가을 단풍', partly_cloudy: '구름 조금', cloudy: '흐림·안개' };
   var override = '';
   try { var q = new URLSearchParams(location.search).get('yhfx') || ''; if (TYPES.indexOf(q) >= 0) override = q; } catch (e) {}
   var WKEY = 'yh_weather_v1';
@@ -61,8 +61,13 @@
     if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
     if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
     if (windKmh >= 25) return 'wind';
+    if (code === 0) return 'sun';
+    if (code === 1 || code === 2) return 'partly_cloudy';
+    if (code === 3 || code === 45 || code === 48) return 'cloudy';
     return 'sun';
   }
+  function skyIcon(t) { return t === 'partly_cloudy' || t === 'cloudy'; }
+  function fxOverride(t, m) { return skyIcon(t) ? fxOf(0, 0, m) : t; }
   function fxOf(code, windKmh, m) {
     if (code === 95 || code === 96 || code === 99) return 'thunder';
     if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
@@ -88,16 +93,17 @@
     curType = iconType;
     curTemp = (typeof temp === 'number' && isFinite(temp)) ? temp : null;
     if (buildWidget()) {
-      if (imgEl && imgEl.getAttribute('data-yh-t') !== iconType) { imgEl.setAttribute('data-yh-t', iconType); imgEl.alt = '현재 날씨 ' + KOR[iconType]; imgEl.src = ICON + iconType + '.png'; }
+      var lab = '현재 날씨 ' + KOR[iconType] + (curTemp === null ? '' : ' ' + Math.round(curTemp) + '도');
+      if (imgEl && (imgEl.getAttribute('data-yh-t') !== iconType || imgEl.alt !== lab)) { imgEl.setAttribute('data-yh-t', iconType); imgEl.alt = lab; imgEl.src = ICON + iconType + '.png'; }
       if (tempEl) tempEl.textContent = (curTemp === null) ? '' : (Math.round(curTemp) + '°');
-      widget.setAttribute('aria-label', '현재 날씨 ' + KOR[iconType] + (curTemp === null ? '' : ' ' + Math.round(curTemp) + '도'));
+      widget.setAttribute('aria-label', lab);
     }
     setupFx(fxType);
   }
   function decide(d) {
     var m = new Date().getMonth() + 1;
     var code = Number(d.code) || 0, wind = Number(d.wind) || 0;
-    if (override) { apply(override, override, Number(d.temp)); return; }
+    if (override) { apply(override, fxOverride(override, m), Number(d.temp)); return; }
     apply(iconOf(code, wind), fxOf(code, wind, m), Number(d.temp));
   }
   function fetchWeather() {
@@ -119,7 +125,7 @@
     try { c = JSON.parse(localStorage.getItem(WKEY) || 'null'); } catch (e) {}
     var fresh = (c && typeof c.temp === 'number' && c.t && (Date.now() - c.t) < 900000);
     if (fresh) { decide(c); }
-    else { if (override) apply(override, override, null); else apply('sun', fxOf(0, 0, new Date().getMonth() + 1), null); fetchWeather(); }
+    else { if (override) apply(override, fxOverride(override, new Date().getMonth() + 1), null); else apply('sun', fxOf(0, 0, new Date().getMonth() + 1), null); fetchWeather(); }
     return true;
   }
 

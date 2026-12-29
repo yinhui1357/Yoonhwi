@@ -111,3 +111,20 @@ html.yh-wfx-on.yh-wfx-rain #yh-snow-v2-canvas,html.yh-wfx-on.yh-wfx-thunder #yh-
 #yh-bgm-toggle .yh-btg-s{display:none!important;}
 #yh-bgm-toggle.yh-on .yh-btg-p{display:none!important;}
 #yh-bgm-toggle.yh-on .yh-btg-s{display:block!important;}
+
+/* ==== 2026-12-30 steering #3: bigger weather icon (86px) + header 106px, hamburger left, logo right ==== */
+html.yh-w-mo #header .top{height:106px!important;}
+html.yh-w-mo #header .top .category{background-position:4px center!important;}
+html.yh-w-mo #header .top h1{margin-left:38px!important;}
+html.yh-w-mo #header .top h1 img{margin-top:38px!important;}
+html.yh-w-mo #yh-weather-widget{left:41px!important;width:88px!important;height:100px!important;}
+html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:86px!important;height:86px!important;}
+html.yh-w-mo #yh-weather-temp{font-size:14px!important;font-weight:700!important;margin-top:-1px!important;line-height:1.05!important;}
+@media (max-width:359px){
+html.yh-w-mo #header .top{height:94px!important;}
+html.yh-w-mo #header .top h1{margin-left:30px!important;}
+html.yh-w-mo #header .top h1 img{margin-top:32px!important;}
+html.yh-w-mo #yh-weather-widget{left:34px!important;width:72px!important;height:86px!important;}
+html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:70px!important;height:70px!important;}
+html.yh-w-mo #yh-weather-temp{font-size:13px!important;}
+}
