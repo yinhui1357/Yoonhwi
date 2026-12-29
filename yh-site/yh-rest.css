@@ -1,0 +1,85 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap');
+/* ==== yh-bgm-move-css ==== */
+#yh-bgm-li{list-style:none!important;margin:0!important;padding:0!important;width:40px!important;height:40px!important;line-height:0!important;cursor:pointer!important;flex:0 0 40px!important;}
+#yh-bgm-li+li{padding-top:5px!important;}
+#yh-bgm-toggle,#yh-bgm-toggle.yh-btg-mo{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;box-sizing:border-box!important;line-height:0!important;-webkit-transform:none!important;transform:none!important;z-index:auto!important;}
+#yh-bgm-toggle::after{width:44px!important;height:44px!important;}
+#yh-bgm-toggle svg{width:30px!important;height:30px!important;display:block!important;pointer-events:none!important;}
+html.yh-bgm-in-iconset .icon_set ul>li>a{width:40px!important;height:40px!important;display:block!important;}
+html.yh-bgm-in-iconset .icon_set ul>li>a>img{width:40px!important;height:40px!important;object-fit:contain!important;display:block!important;}
+/* ==== yh-weather-css ==== */
+#yh-weather-widget{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:5;box-sizing:border-box;text-decoration:none;}
+#yh-weather-widget img{display:block;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(60,40,30,0.22));}
+#yh-weather-temp{display:block;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:700;line-height:1.05;color:#30221a;letter-spacing:-0.2px;white-space:nowrap;text-align:center;}
+html.yh-w-mo #header .top{position:relative!important;}
+html.yh-w-mo #yh-weather-widget{left:71px!important;top:50%!important;-webkit-transform:translateY(-50%)!important;transform:translateY(-50%)!important;width:46px!important;height:60px!important;}
+html.yh-w-mo #yh-weather-widget img{width:46px!important;height:46px!important;}
+html.yh-w-mo #yh-weather-temp{font-size:11.5px!important;margin-top:-1px!important;}
+html.yh-capsule-pc #header{display:flex!important;align-items:center!important;justify-content:space-between!important;height:66px!important;min-height:66px!important;max-height:none!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;}
+html.yh-capsule-pc #header .xans-layout-bookmark{float:none!important;margin:0!important;}
+html.yh-capsule-pc #header .xans-layout-statelogoff.lato,html.yh-capsule-pc #header .xans-layout-statelogon.lato{float:none!important;}
+html.yh-w-pc #yh-weather-widget{left:118px!important;top:50%!important;-webkit-transform:translateY(-50%)!important;transform:translateY(-50%)!important;width:44px!important;height:58px!important;}
+html.yh-w-pc #yh-weather-widget img{width:44px!important;height:44px!important;}
+html.yh-w-pc #yh-weather-temp{font-size:12px!important;margin-top:-1px!important;}
+#yh-weather-fx-canvas{position:fixed!important;inset:0!important;pointer-events:none!important;z-index:9994!important;display:block!important;}
+html.yh-wfx-on:not(.yh-wfx-snow) #yh-snow-v2-canvas{display:none!important;}
+html.yh-wfx-nofx #yh-snow-v2-canvas,html.yh-wfx-nomotion #yh-snow-v2-canvas,html.yh-wfx-nomotion #yh-weather-fx-canvas{display:none!important;}
+#yh-bottom-band{display:none;background:#34271f;color:#e8cfa4;overflow:hidden;pointer-events:none;box-sizing:content-box;height:24px;line-height:24px;}
+#yh-bottom-band .yh-bb-track{display:inline-flex;align-items:center;height:24px;white-space:nowrap;width:max-content;animation:yhBB 22s linear infinite;will-change:transform;}
+#yh-bottom-band .yh-bb-track span{padding:0 26px;font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;font-weight:600;letter-spacing:2.2px;line-height:24px;text-transform:uppercase;}
+@keyframes yhBB{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+html.yh-w-mo.yh-has-tabbar #yh-bottom-band{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:env(safe-area-inset-bottom,0px);}
+html.yh-w-mo.yh-has-tabbar #yh-tabbar{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;}
+html.yh-w-mo.yh-has-tabbar .icon_set{bottom:calc(var(--yh-tbb-h,81px) + var(--yh-tbb-fix,0px) + 30px)!important;}
+html.yh-w-pc #yh-bottom-band{display:block;position:fixed;left:230px;right:0;bottom:0;z-index:99991;}
+html.yh-w-pc #yh-bottom-band .yh-bb-track span{font-size:12.5px;letter-spacing:2.6px;}
+html.yh-w-pc:not(.yh-has-tabbar) div#yh-live-clock{bottom:38px!important;}
+/* ==== yh-upgrade-css ==== */
+body#main{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif!important;}
+body#main .yh-tcard-name,body#main .yh-tcard-price,body#main .yh-clean-title,body#main .yh-clean-sub,body#main .yh-clean-count,body#main .yh-tabs-title,body#main .yh-tab,body#main .yh-clean-msg,body#main .yh-quick-icons a,body#main .yh-chip,body#main .yh-eyebrow,body#main .yh-craft-sub,body#main .yh-kicker,body#main .yh-clabel,body#main .yh-craft-title{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif!important;}
+html body #header nav.xans-layout-mobilenavigation a,html.yh-capsule-pc #header .xans-layout-statelogoff.lato>li>a,html.yh-capsule-pc #header .xans-layout-bookmark{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif!important;}
+#yh-best-edit.yh-eyebrow{margin:16px 0 2px!important;text-align:center!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size:12.5px!important;line-height:1.2!important;letter-spacing:0.34em!important;color:#b08a52!important;text-transform:uppercase!important;text-indent:0.34em;}
+.yh-tcard-badge{display:none!important;}
+.yh-tcard-name{font-weight:600!important;color:#241b16!important;margin:4px 2px 2px!important;}
+.yh-tcard-price{margin:0 2px 6px!important;color:#231a15!important;}
+.yh-tcard-price .yh-pnum{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:0.2px;line-height:1;}
+.yh-tcard-price .yh-pwon{font-family:'Pretendard',sans-serif;font-weight:700;font-size:11.5px;margin-left:1px;}
+.yh-colors{display:flex;align-items:center;gap:4px;margin:8px 2px 0;height:16px;}
+.yh-colors .yh-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,0.14);box-sizing:border-box;}
+.yh-colors .yh-clabel{margin-left:3px;font-size:10.5px;color:#8a7f76;font-weight:500;letter-spacing:-0.1px;line-height:1;}
+.yh-kicker{display:block;margin:8px 2px 0;height:16px;line-height:16px;font-size:10.5px;color:#9a8a7c;font-weight:500;letter-spacing:0.1px;}
+.yh-best-label{position:absolute;left:8px;top:8px;z-index:2;display:inline-block;padding:3px 8px 2px;border-radius:4px;background:#34271f;color:#e8cfa4;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:11px;letter-spacing:1.4px;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,0.2);pointer-events:none;}
+section.yh-craft{max-width:1100px;margin:0 auto;padding:2px 12px 22px;box-sizing:border-box;}
+.yh-craft-in{position:relative;background:#261b16;border-radius:14px;padding:24px 18px;text-align:center;overflow:hidden;}
+.yh-craft-in::after{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:8px;border:1px solid rgba(232,207,164,0.55);border-radius:8px;pointer-events:none;}
+.yh-craft-eyebrow{margin:0 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:12.5px;letter-spacing:0.34em;color:#d9b77a;text-transform:uppercase;line-height:1;text-indent:0.34em;}
+.yh-craft-title{margin:0 0 8px!important;font-family:'Nanum Myeongjo','Noto Serif KR',serif!important;font-weight:800!important;font-size:20px!important;line-height:1.4!important;color:#f8f1e6!important;letter-spacing:-0.3px!important;}
+.yh-craft-sub{margin:0!important;font-size:11.5px!important;line-height:1.55!important;color:#cbb9a6!important;font-weight:500!important;letter-spacing:-0.2px!important;}
+.yh-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0 14px;padding:0 12px;}
+.yh-chip{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border-radius:999px;border:1px solid #d6cdc4;background:#fff;color:#4a3b31;font-size:11.5px;font-weight:600;letter-spacing:-0.2px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;}
+.yh-chip.on{background:#34271f;border-color:#34271f;color:#f6efe4;}
+@media (max-width:767px){
+.yh-tabs-nav .yh-tab{border-bottom:2px solid transparent!important;padding:2px 0 4px!important;}
+.yh-tabs-nav .yh-tab.on{border-bottom:2px solid #3b2a22!important;}
+html.yh-capsule-mo #header nav.xans-layout-mobilenavigation ul.grid5 li:not(.xans-layout-orderbasketcount) a{background:#36261e!important;border-color:#36261e!important;color:#ffffff!important;}
+}
+@media (min-width:768px){
+#yh-best-edit.yh-eyebrow{flex:0 0 100%!important;margin:0 0 4px!important;text-align:left!important;font-size:13.5px!important;text-indent:0;}
+section.yh-craft{padding:4px 0 30px;}
+.yh-craft-in{padding:36px 24px;}
+.yh-craft-eyebrow{font-size:14px;}
+.yh-craft-title{font-size:30px!important;}
+.yh-craft-sub{font-size:13.5px!important;}
+.yh-chips{justify-content:flex-start;margin:0 0 18px;padding:0;}
+.yh-chip{height:34px;padding:0 18px;font-size:13px;}
+#yh-tabs .yh-tabs-nav .yh-tab.on{border-bottom-color:#3b2a22!important;}
+.yh-tcard-price .yh-pnum{font-size:21px;}
+.yh-tcard-price .yh-pwon{font-size:12.5px;}
+html.yh-capsule-pc #header .xans-layout-statelogoff.lato>li>a{background:#36261e!important;border-color:#36261e!important;color:#ffffff!important;}
+html.yh-capsule-pc #header .xans-layout-statelogoff.lato>li>a:hover{background:#4a372c!important;border-color:#4a372c!important;}
+html.yh-capsule-pc #header .xans-layout-statelogoff.lato>li>div.xans-layout-orderbasketcount>a{background:transparent!important;border:0!important;color:#ffffff!important;}
+}
+@media (min-width:1024px){
+section.yh-craft{max-width:none;width:100%;padding:6px 24px 30px;}
+}
