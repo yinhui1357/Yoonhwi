@@ -56,11 +56,17 @@
   var caf = window.cancelAnimationFrame ? function (id) { window.cancelAnimationFrame(id); } : function (id) { clearTimeout(id); };
 
   function seasonType(m) { if (m >= 3 && m <= 5) return 'sakura'; if (m >= 6 && m <= 8) return 'sun'; if (m >= 9 && m <= 11) return 'leaf'; return 'snow'; }
-  function typeOf(code, windKmh, m) {
+  function iconOf(code, windKmh) {
     if (code === 95 || code === 96 || code === 99) return 'thunder';
     if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
     if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
-    if (windKmh >= 25.2) return 'wind';
+    if (windKmh >= 25) return 'wind';
+    return 'sun';
+  }
+  function fxOf(code, windKmh, m) {
+    if (code === 95 || code === 96 || code === 99) return 'thunder';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+    if (m === 12 || m <= 2) return 'snow';
     return seasonType(m);
   }
   function buildWidget() {
@@ -78,20 +84,21 @@
     host.appendChild(widget);
     return true;
   }
-  function apply(type, temp) {
-    curType = type;
+  function apply(iconType, fxType, temp) {
+    curType = iconType;
     curTemp = (typeof temp === 'number' && isFinite(temp)) ? temp : null;
     if (buildWidget()) {
-      if (imgEl && imgEl.getAttribute('data-yh-t') !== type) { imgEl.setAttribute('data-yh-t', type); imgEl.alt = '현재 날씨 ' + KOR[type]; imgEl.src = ICON + type + '.png'; }
+      if (imgEl && imgEl.getAttribute('data-yh-t') !== iconType) { imgEl.setAttribute('data-yh-t', iconType); imgEl.alt = '현재 날씨 ' + KOR[iconType]; imgEl.src = ICON + iconType + '.png'; }
       if (tempEl) tempEl.textContent = (curTemp === null) ? '' : (Math.round(curTemp) + '°');
-      widget.setAttribute('aria-label', '현재 날씨 ' + KOR[type] + (curTemp === null ? '' : ' ' + Math.round(curTemp) + '도'));
+      widget.setAttribute('aria-label', '현재 날씨 ' + KOR[iconType] + (curTemp === null ? '' : ' ' + Math.round(curTemp) + '도'));
     }
-    setupFx(type);
+    setupFx(fxType);
   }
   function decide(d) {
     var m = new Date().getMonth() + 1;
-    var t = override || typeOf(Number(d.code) || 0, Number(d.wind) || 0, m);
-    apply(t, Number(d.temp));
+    var code = Number(d.code) || 0, wind = Number(d.wind) || 0;
+    if (override) { apply(override, override, Number(d.temp)); return; }
+    apply(iconOf(code, wind), fxOf(code, wind, m), Number(d.temp));
   }
   function fetchWeather() {
     if (!window.fetch) return;
@@ -112,7 +119,7 @@
     try { c = JSON.parse(localStorage.getItem(WKEY) || 'null'); } catch (e) {}
     var fresh = (c && typeof c.temp === 'number' && c.t && (Date.now() - c.t) < 900000);
     if (fresh) { decide(c); }
-    else { apply(override || seasonType(new Date().getMonth() + 1), null); fetchWeather(); }
+    else { if (override) apply(override, override, null); else apply('sun', fxOf(0, 0, new Date().getMonth() + 1), null); fetchWeather(); }
     return true;
   }
 
