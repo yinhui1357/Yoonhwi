@@ -90,3 +90,16 @@ html.yh-w-mo #header .top h1 img{margin-top:26px!important;}
 html.yh-w-mo #yh-weather-widget{left:58px!important;width:60px!important;height:78px!important;}
 html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:58px!important;height:58px!important;}
 html.yh-w-mo #yh-weather-temp{font-size:12.5px!important;margin-top:-2px!important;line-height:1.05!important;}
+
+/* ==== 2026-12-30 steering #2: fill gap between hamburger and YH logo ==== */
+html.yh-w-mo #header .top{height:96px!important;}
+html.yh-w-mo #header .top h1 img{margin-top:33px!important;}
+html.yh-w-mo #yh-weather-widget{left:46px!important;width:76px!important;height:92px!important;}
+html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:72px!important;height:72px!important;}
+html.yh-w-mo #yh-weather-temp{font-size:13px!important;margin-top:-1px!important;line-height:1.05!important;}
+@media (max-width:359px){
+html.yh-w-mo #header .top{height:84px!important;}
+html.yh-w-mo #header .top h1 img{margin-top:27px!important;}
+html.yh-w-mo #yh-weather-widget{left:40px!important;width:62px!important;height:80px!important;}
+html.yh-w-mo #yh-weather-widget img,html.yh-w-mo #yh-weather-icon{width:58px!important;height:58px!important;}
+}
