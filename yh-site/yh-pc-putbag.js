@@ -207,6 +207,33 @@
       });
     }
 
+    /* Position Cafe24 hover .sub-category cleanly OUTSIDE right edge of 280px drawer (never clipped, never overlapping parent text!) */
+    if (!window.__yhPbSubObs && window.MutationObserver && lm) {
+      window.__yhPbSubObs = true;
+      function placeSub() {
+        var sc = lm.querySelector('.sub-category');
+        if (!sc) return;
+        var parentLi = sc.closest ? sc.closest('li') : sc.parentNode;
+        var r = parentLi ? parentLi.getBoundingClientRect() : null;
+        var lmR = lm.getBoundingClientRect();
+        var leftPx = Math.max(280, Math.round(lmR.right));
+        sc.style.setProperty('position', 'fixed', 'important');
+        sc.style.setProperty('left', (leftPx - 2) + 'px', 'important');
+        if (r) {
+          var h = sc.offsetHeight || 220;
+          var topPx = Math.round(r.top - 4);
+          if (topPx + h > window.innerHeight - 16) topPx = Math.max(12, window.innerHeight - h - 16);
+          if (topPx < 12) topPx = 12;
+          sc.style.setProperty('top', topPx + 'px', 'important');
+        }
+      }
+      new MutationObserver(function () {
+        placeSub();
+        requestAnimationFrame(placeSub);
+      }).observe(lm, { childList: true, subtree: true });
+      lm.addEventListener('mouseover', placeSub, true);
+    }
+
     html.classList.add('yh-pb-ready');
     return true;
   }

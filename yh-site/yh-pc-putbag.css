@@ -14,7 +14,7 @@ html.yh-w-pc #footer {
   box-sizing: border-box !important;
 }
 html.yh-w-pc.yh-pb-ready #container {
-  padding-top: 184px !important; /* 40px ticker + 86px brand row + 58px nav bar */
+  padding-top: 144px !important; /* #container starts below 40px ticker; shell is 86px + 58px = 144px */
   margin-top: 0 !important;
 }
 html.yh-w-pc.yh-pb-ready #header {
@@ -408,4 +408,91 @@ html.yh-w-pc #left_menu .white {
 }
 html.yh-w-pc #left_menu .red {
   padding: 0 18px 20px !important;
+}
+
+/* 5. Hover sub-category flyout (.sub-category): pop cleanly OUTSIDE right edge of wine drawer, cream card + crisp WINE text, NO empty circles! */
+html.yh-w-pc #left_menu,
+html.yh-w-pc #left_menu .white,
+html.yh-w-pc #left_menu #category,
+html.yh-w-pc #left_menu #category ul,
+html.yh-w-pc #left_menu #category ul li {
+  overflow: visible !important;
+}
+html.yh-w-pc #left_menu #category .sub-category {
+  position: fixed !important;
+  left: 280px !important;
+  top: 200px;
+  min-width: 192px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  background: #fcf6ee !important;
+  border: 1.5px solid #d4b07c !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(24, 6, 10, 0.28) !important;
+  z-index: 999999 !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: block !important;
+  background: transparent !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li {
+  margin: 0 0 2px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li:last-child {
+  margin-bottom: 0 !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #4a1620 !important;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.2px !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li > a::before {
+  display: none !important;
+  content: none !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li > a::after {
+  content: "\203A" !important;
+  color: #8f5c63 !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 16px !important;
+  margin-left: 14px !important;
+  padding-left: 0 !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li.over > a,
+html.yh-w-pc #left_menu #category .sub-category ul li > a:hover {
+  background: #561a24 !important;
+  color: #fcf6ee !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html.yh-w-pc #left_menu #category .sub-category ul li.over > a::after,
+html.yh-w-pc #left_menu #category .sub-category ul li > a:hover::after {
+  color: #e8ca94 !important;
 }
