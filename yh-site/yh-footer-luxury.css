@@ -23,6 +23,10 @@ html.yh-ft-ready footer.xans-layout-footerpackage {
   z-index: 2 !important;
   width: 100% !important;
   max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
   margin: 40px 0 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -34,6 +38,10 @@ html.yh-ft-ready footer.xans-layout-footerpackage {
 html.yh-ft-ready #footer > .inner {
   width: 100% !important;
   max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
@@ -42,10 +50,12 @@ html.yh-ft-ready #footer > .inner {
 #yh-lux-footer {
   position: relative;
   width: 100%;
+  height: auto !important;
   box-sizing: border-box;
   color: var(--yhf-fg);
   font-family: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif !important;
-  padding: 40px 20px 64px;
+  padding: 36px 20px 64px;
+  background: linear-gradient(180deg, var(--yhf-bg1) 0%, var(--yhf-bg2) 100%) !important;
 }
 
 /* Inner subtle stitched gold frame */
@@ -65,16 +75,9 @@ html.yh-ft-ready #footer > .inner {
   z-index: 1;
 }
 
-/* Top util links */
+/* Top util links — hidden per user request */
 .yhf-util {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 18px;
-  margin: 0 0 22px;
-  padding: 0;
-  list-style: none;
+  display: none !important;
 }
 .yhf-util a {
   color: var(--yhf-muted) !important;
