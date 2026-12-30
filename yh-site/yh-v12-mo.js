@@ -83,6 +83,24 @@
   window.addEventListener('load', tickerFix);
   window.addEventListener('resize', tickerFix);
   window.addEventListener('orientationchange', function () { setTimeout(tickerFix, 200); });
+  /* ---- mobile product detail: lift icon_set above #orderFixArea ---- */
+  function detailFix() {
+    var de = document.documentElement;
+    if (!/\/product\/detail|\/product\/[^/]+\/\d+\//i.test(location.pathname) && !document.getElementById('orderFixArea')) return;
+    if (!de.classList.contains('yh-mo-detail')) de.classList.add('yh-mo-detail');
+    var bar = document.getElementById('orderFixArea') || document.querySelector('.ec-base-button.gFixed, #product_detail_button');
+    var set = document.querySelector('.icon_set');
+    if (!set) return;
+    var cl = bar ? Math.ceil(bar.getBoundingClientRect().height) : 64;
+    var v = (cl + 18) + 'px';
+    if (set.style.getPropertyValue('bottom') !== v) set.style.setProperty('bottom', v, 'important');
+    if (set.style.getPropertyValue('right') !== '10px') set.style.setProperty('right', '10px', 'important');
+    if (set.style.getPropertyValue('z-index') !== '90') set.style.setProperty('z-index', '90', 'important');
+  }
+  detailFix();
+  setInterval(detailFix, 400);
+  window.addEventListener('load', detailFix);
+  window.addEventListener('resize', detailFix);
   /* ---- mobile drawer DOM (logo, ko pills, dedupe category, badges, dividers, cs bar) ---- */
   (function () {
     if (window.__yhV12Dr) return; window.__yhV12Dr = true;
