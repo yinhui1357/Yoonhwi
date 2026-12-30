@@ -7,11 +7,13 @@
   } catch (e) {}
 
   var html = document.documentElement;
+  var LOGO_URL = 'https://yoonhwi.com/web/upload/category/logo/v2_dac522003adf33728819af8a85ca4d53_j5kxmxflNR_top.jpg';
   var CATS = [
+    { label: '\ub2f9\uc77c\ucd9c\uace0', href: '/product/list.html?cate_no=81', dot: true },
+    { label: '\ucc9c\uc5f0\uac00\uc8fd\u00b7\uac00\ubc29', href: '/category/\uc5ec\uc131\uac00\ubc29/24/' },
     { label: '\uc624\ub298\uc758 \uc2e0\uc0c1', href: '/category/\uc624\ub298\uc758-\uc2e0\uc0c1/79/', dot: true },
     { label: '\ud2b9\uac00 SALE', href: '/category/\ud2b9\uac00-sale/80/', accent: true, dot: true },
     { label: '\ubca0\uc2a4\ud2b8', href: '/product/list.html?cate_no=81' },
-    { label: '\uc5ec\uc131\uac00\ubc29', href: '/category/\uc5ec\uc131\uac00\ubc29/24/' },
     { label: '\ub0a8\uc131\uac00\ubc29', href: '/category/\ub0a8\uc131\uac00\ubc29/132/' },
     { label: '\uba85\ud488\ubc31', href: '/category/\uba85\ud488\ubc31/25/' },
     { label: '\uac00\uc8fd\uc18c\ud488', href: '/category/\uac00\uc8fd\uc18c\ud488/133/' },
@@ -35,17 +37,16 @@
 
   function isLoggedIn() {
     if (document.querySelector('.xans-layout-statelogon a[href*="logout"]')) return true;
-    var bodyTxt = document.getElementById('header');
-    if (bodyTxt && bodyTxt.querySelector('a[href*="logout"]')) return true;
+    var hdr = document.getElementById('header');
+    if (hdr && hdr.querySelector('a[href*="logout"]')) return true;
     return false;
   }
 
   function getCartCount() {
     var selectors = [
       '.EC-Layout-Basket-count',
+      '.xans-layout-orderbasketcount span',
       '.xans-layout-orderbasketcount a',
-      '.xans-layout-statelogoff a[href*="basket"]',
-      '.xans-layout-statelogon a[href*="basket"]',
       'a[href*="/order/basket.html"] span'
     ];
     for (var i = 0; i < selectors.length; i++) {
@@ -58,12 +59,46 @@
     return '0';
   }
 
-  function buildBar() {
-    var hdr = document.getElementById('header');
-    if (!hdr) return false;
-    var bar = document.getElementById('yh-pb-bar');
-    if (!bar) {
-      bar = document.createElement('nav');
+  function buildShell() {
+    if (!document.body) return false;
+    var shell = document.getElementById('yh-pb-shell');
+    if (!shell) {
+      shell = document.createElement('div');
+      shell.id = 'yh-pb-shell';
+
+      /* Row 1: Dead-center real YH YOONHWI logo + Search pill right (Weather floats neatly on left) */
+      var logoRow = document.createElement('div');
+      logoRow.id = 'yh-pb-logorow';
+
+      var logoA = document.createElement('a');
+      logoA.id = 'yh-pb-logo-a';
+      logoA.href = '/';
+      logoA.setAttribute('aria-label', 'YOONHWI \ud648\uc73c\ub85c');
+      var logoImg = document.createElement('img');
+      logoImg.src = LOGO_URL;
+      logoImg.alt = 'YH YOONHWI';
+      logoA.appendChild(logoImg);
+      logoRow.appendChild(logoA);
+
+      var sform = document.createElement('form');
+      sform.id = 'yh-pb-search';
+      sform.action = '/product/search.html';
+      sform.method = 'get';
+      var sinp = document.createElement('input');
+      sinp.type = 'text';
+      sinp.name = 'keyword';
+      sinp.placeholder = '\uac80\uc0c9\ud574 \ubcf4\uc138\uc694!';
+      var sbtn = document.createElement('button');
+      sbtn.type = 'submit';
+      sbtn.setAttribute('aria-label', '\uac80\uc0c9');
+      sbtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+      sform.appendChild(sinp);
+      sform.appendChild(sbtn);
+      logoRow.appendChild(sform);
+      shell.appendChild(logoRow);
+
+      /* Row 2: Bold Putbag-style Horizontal Menu Bar */
+      var bar = document.createElement('nav');
       bar.id = 'yh-pb-bar';
       bar.setAttribute('aria-label', '\uc8fc\uc694 \uba54\ub274');
 
@@ -127,13 +162,21 @@
       right.appendChild(cart);
       bar.appendChild(right);
 
-      hdr.appendChild(bar);
+      shell.appendChild(bar);
+      document.body.insertBefore(shell, document.body.firstChild);
     }
 
+    /* Re-verify cart count */
     var cntEl = document.getElementById('yh-pb-cart-cnt');
     if (cntEl) cntEl.textContent = getCartCount();
 
-    /* Backdrop dim */
+    /* Force weather widget cleanly onto left side of Row 1 if present */
+    var ww = document.getElementById('yh-weather-widget');
+    if (ww && ww.parentNode !== document.body) {
+      document.body.appendChild(ww);
+    }
+
+    /* Dim backdrop */
     if (!document.getElementById('yh-pb-dim')) {
       var dim = document.createElement('div');
       dim.id = 'yh-pb-dim';
@@ -157,7 +200,6 @@
       lm.appendChild(cb);
     }
 
-    /* Ensure ESC closes drawer */
     if (!window.__yhPbKey) {
       window.__yhPbKey = true;
       document.addEventListener('keydown', function (ev) {
@@ -165,33 +207,20 @@
       });
     }
 
-    /* Recompute container top padding cleanly only when header height changes */
-    var cont = document.getElementById('container');
-    if (cont && hdr) {
-      var hh = Math.round(hdr.getBoundingClientRect().height);
-      var pt = parseFloat(cont.style.paddingTop || '0');
-      if (hh > 40 && Math.abs(pt - hh) > 2) {
-        /* Only adjust if header is fixed */
-        var pos = '';
-        try { pos = getComputedStyle(hdr).position; } catch (e) {}
-        if (pos === 'fixed') cont.style.paddingTop = hh + 'px';
-      }
-    }
-
     html.classList.add('yh-pb-ready');
     return true;
   }
 
   function init() {
-    buildBar();
+    buildShell();
     var tries = 0;
     var iv = setInterval(function () {
-      buildBar();
+      buildShell();
       if (++tries > 20) clearInterval(iv);
     }, 350);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.addEventListener('load', buildBar);
+  window.addEventListener('load', buildShell);
 })();
