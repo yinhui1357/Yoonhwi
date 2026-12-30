@@ -510,6 +510,12 @@ html.yh-w-pc #left_menu #category .sub-category ul li > a::after {
   margin-left: 14px !important;
   padding-left: 0 !important;
 }
+
+/* Hide Instagram / SmartStore / Blog links below kakao button in PC left wine menu */
+html.yh-w-pc #left_menu .red .sns,
+html.yh-w-pc #left_menu ul.sns {
+  display: none !important;
+}
 html.yh-w-pc #left_menu #category .sub-category ul li.over > a,
 html.yh-w-pc #left_menu #category .sub-category ul li > a:hover {
   background: #561a24 !important;
