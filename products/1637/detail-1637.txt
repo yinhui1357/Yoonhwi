@@ -1,0 +1,57 @@
+<div style="max-width:860px;margin:0 auto;padding:24px 16px 60px;font-family:'Pretendard','Noto Sans KR',sans-serif;color:#241e1b;line-height:1.75;text-align:center;box-sizing:border-box;">
+  <!-- Top Editorial Header -->
+  <div style="padding:36px 20px 30px;background:#faf7f2;border:1px solid #e7ddd0;border-radius:14px;margin-bottom:28px;">
+    <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.22em;color:#7a2230;font-weight:700;">YOONHWI · MODEL 1637</p>
+    <h2 style="margin:0 0 12px;font-size:26px;font-weight:700;color:#221c19;line-height:1.4;">오일왁스 천연가죽<br>스터드 모터 토트백 (대)</h2>
+    <p style="margin:0;font-size:15px;color:#62564e;">은은하게 감도는 오일왁스 광택에 볼드한 스터드와 버클 디테일을 더했습니다.<br>들수록 자연스럽게 흐르는 실루엣으로 데일리 룩과 포인트 룩 모두 잘 어울려요.</p>
+  </div>
+
+  <!-- 2-Color Hero -->
+  <div style="margin-bottom:34px;">
+    <img src="https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@374efb67ec4580f548678213215f642e78f7e084/products/1637/thumb-1637-2color.jpg" alt="윤휘 1637 브라운(대) 화이트(대)" style="width:100%;max-width:780px;height:auto;border-radius:12px;display:block;margin:0 auto;">
+  </div>
+
+  <!-- Key Points -->
+  <div style="text-align:left;max-width:740px;margin:0 auto 40px;padding:26px 24px;background:#ffffff;border:1px solid #ebe3d8;border-radius:12px;">
+    <p style="margin:0 0 14px;font-size:13px;letter-spacing:0.14em;color:#7a2230;font-weight:700;">KEY POINTS</p>
+    <p style="margin:0 0 14px;font-size:15px;"><strong style="color:#4e1622;">01. 넉넉한 대(Large) 사이즈 수납력</strong><br>가로 38.5cm의 여유 있는 수납 공간으로 아이패드·맥북부터 18cm 접이식 우산, 파우치, 반지갑까지 한 번에 깔끔하게 들어갑니다.</p>
+    <p style="margin:0 0 14px;font-size:15px;"><strong style="color:#4e1622;">02. 깔끔한 내부 분리 구조</strong><br>메인 공간 · 지퍼 속포켓 · 오픈 포켓 · 휴대폰/카드 포켓으로 구성되어 소지품이 뒤섞이지 않고 빠르게 꺼낼 수 있습니다.</p>
+    <p style="margin:0 0 14px;font-size:15px;"><strong style="color:#4e1622;">03. 투웨이(2-WAY) 착용</strong><br>탄탄한 브레이드 탑핸들로 토트백처럼 들거나, 탈부착 스트랩을 연결해 숄더·크로스로 편하게 착용할 수 있습니다.</p>
+    <p style="margin:0;font-size:15px;"><strong style="color:#4e1622;">04. 부드러운 오일왁스 가죽 질감</strong><br>각 잡힌 하드 케이스가 아닌 중간~살짝 부드러운 텐션으로 몸에 자연스럽게 감기는 멋이 있습니다.</p>
+  </div>
+
+  <!-- Color 1: Brown -->
+  <div style="margin-bottom:38px;">
+    <p style="margin:0 0 6px;font-size:13px;letter-spacing:0.16em;color:#7a2230;font-weight:700;">COLOR 01</p>
+    <h3 style="margin:0 0 6px;font-size:21px;font-weight:700;color:#2e1d12;">브라운 (대)</h3>
+    <p style="margin:0 0 18px;font-size:14px;color:#6d5f55;">빈티지한 윤기와 깊이감 있는 카멜 브라운 컬러</p>
+    <img src="https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@374efb67ec4580f548678213215f642e78f7e084/products/1637/brown-large.jpg" alt="브라운 대" style="width:100%;max-width:740px;height:auto;border-radius:12px;display:block;margin:0 auto;">
+  </div>
+
+  <!-- Color 2: White -->
+  <div style="margin-bottom:44px;">
+    <p style="margin:0 0 6px;font-size:13px;letter-spacing:0.16em;color:#7a2230;font-weight:700;">COLOR 02</p>
+    <h3 style="margin:0 0 6px;font-size:21px;font-weight:700;color:#3a3531;">화이트 (대)</h3>
+    <p style="margin:0 0 18px;font-size:14px;color:#6d5f55;">깨끗하고 산뜻한 아이보리빛 화이트 컬러</p>
+    <img src="https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@374efb67ec4580f548678213215f642e78f7e084/products/1637/white-large.jpg" alt="화이트 대" style="width:100%;max-width:740px;height:auto;border-radius:12px;display:block;margin:0 auto;">
+  </div>
+
+  <!-- Size & Storage Guide (Korean, zero Chinese) -->
+  <div style="margin-bottom:36px;">
+    <img src="https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@374efb67ec4580f548678213215f642e78f7e084/products/1637/size-capacity-1637-ko.jpg" alt="대 사이즈 실측 및 수납 안내" style="width:100%;max-width:780px;height:auto;border-radius:12px;display:block;margin:0 auto;">
+  </div>
+
+  <!-- Spec Table -->
+  <div style="max-width:740px;margin:0 auto;text-align:left;background:#faf7f2;border:1px solid #e7ddd0;border-radius:12px;padding:22px 24px;">
+    <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#4e1622;">상품 기본 정보</p>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;color:#342c28;">
+      <tr><th style="text-align:left;padding:8px 0;width:32%;color:#6f6158;border-bottom:1px solid #e7ddd0;font-weight:600;">품번</th><td style="padding:8px 0;border-bottom:1px solid #e7ddd0;">1637</td></tr>
+      <tr><th style="text-align:left;padding:8px 0;color:#6f6158;border-bottom:1px solid #e7ddd0;font-weight:600;">옵션</th><td style="padding:8px 0;border-bottom:1px solid #e7ddd0;">화이트 (대) / 브라운 (대)</td></tr>
+      <tr><th style="text-align:left;padding:8px 0;color:#6f6158;border-bottom:1px solid #e7ddd0;font-weight:600;">소재</th><td style="padding:8px 0;border-bottom:1px solid #e7ddd0;">천연가죽(오일왁스 피혁) / 안감 폴리면</td></tr>
+      <tr><th style="text-align:left;padding:8px 0;color:#6f6158;border-bottom:1px solid #e7ddd0;font-weight:600;">사이즈</th><td style="padding:8px 0;border-bottom:1px solid #e7ddd0;">가로 38.5 × 세로 23.5 × 밑폭 13cm / 핸들 높이 12cm</td></tr>
+      <tr><th style="text-align:left;padding:8px 0;color:#6f6158;border-bottom:1px solid #e7ddd0;font-weight:600;">오픈 / 수납</th><td style="padding:8px 0;border-bottom:1px solid #e7ddd0;">지퍼 오픈 / 메인 공간, 지퍼 속포켓, 오픈 포켓, 휴대폰·카드 포켓</td></tr>
+      <tr><th style="text-align:left;padding:8px 0;color:#6f6158;font-weight:600;">중량</th><td style="padding:8px 0;">약 1,300g (포장 기준)</td></tr>
+    </table>
+    <p style="margin:12px 0 0;font-size:12px;color:#82766e;">* 측정 방법과 위치에 따라 1~2cm 오차가 있을 수 있으며, 모니터 해상도에 따라 실제 색상과 약간의 차이가 있을 수 있습니다.</p>
+  </div>
+</div>
