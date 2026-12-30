@@ -1,0 +1,78 @@
+/* v12 fix3 : iPhone 3x DPR 4096px GPU layer limit fix for top & bottom marquees */
+@keyframes yhTkItem{
+  0%{transform:translate3d(0,0,0);}
+  100%{transform:translate3d(-100%,0,0);}
+}
+html.yh-w-mo #yh-ticker{
+  overflow:hidden!important;
+  transform:none!important;
+  will-change:auto!important;
+}
+html.yh-w-mo #yh-ticker .yh-ticker-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:none!important;
+  height:33px!important;
+  line-height:33px!important;
+  overflow:hidden!important;
+  animation:none!important;
+  transform:none!important;
+  will-change:auto!important;
+  backface-visibility:visible!important;
+}
+html.yh-w-mo #yh-ticker .yh-ticker-track .yh-tk-i{
+  flex:0 0 auto!important;
+  display:inline-block!important;
+  white-space:nowrap!important;
+  margin:0!important;
+  padding:0 28px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:33px!important;
+  color:#f8f3ec!important;
+  animation:yhTkItem 13s linear infinite!important;
+  will-change:transform!important;
+  backface-visibility:hidden!important;
+  transform:translate3d(0,0,0);
+}
+html.yh-w-mo #yh-ticker .yh-ticker-track .yh-tk-i:nth-child(n+3){
+  display:none!important;
+  animation:none!important;
+}
+html.yh-w-mo #yh-ticker:hover .yh-ticker-track,
+html.yh-w-mo #yh-ticker:hover .yh-ticker-track .yh-tk-i{
+  animation-play-state:running!important;
+}
+/* Same 2-item per-layer GPU fix for mobile bottom C-strip (#yh-bottom-band) */
+html.yh-w-mo #yh-bottom-band{
+  overflow:hidden!important;
+  transform:none!important;
+  will-change:auto!important;
+}
+html.yh-w-mo #yh-bottom-band .yh-bb-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  animation:none!important;
+  transform:none!important;
+  will-change:auto!important;
+}
+html.yh-w-mo #yh-bottom-band .yh-bb-track span{
+  flex:0 0 auto!important;
+  display:inline-block!important;
+  white-space:nowrap!important;
+  padding:0 24px!important;
+  animation:yhTkItem 12s linear infinite!important;
+  will-change:transform!important;
+  backface-visibility:hidden!important;
+  transform:translate3d(0,0,0);
+}
+html.yh-w-mo #yh-bottom-band .yh-bb-track span:nth-child(n+3){
+  display:none!important;
+  animation:none!important;
+}
