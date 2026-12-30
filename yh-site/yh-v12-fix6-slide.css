@@ -1,0 +1,81 @@
+/* v12 fix6 : Mobile top ticker -> TRUE horizontal slide via pure scrollLeft (NO @keyframes, NO translate3d, NO will-change, contain:strict) */
+html.yh-w-mo #yh-ticker,
+html.yh-w-mo #yh-ticker.yh-tk-inflow {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 850px !important;
+  height: 33px !important;
+  min-height: 33px !important;
+  max-height: 33px !important;
+  line-height: 33px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: #34271f !important;
+  color: #f8f3ec !important;
+  overflow: hidden !important;
+  contain: strict !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  z-index: 2 !important;
+  white-space: nowrap !important;
+}
+/* Hide v5 fade + legacy track */
+html.yh-w-mo #yh-ticker #yh-tk-fade,
+html.yh-w-mo #yh-ticker .yh-ticker-track {
+  display: none !important;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+/* Pure scrollLeft viewport (no transform/animation layer at all!) */
+html.yh-w-mo #yh-ticker #yh-tk-sv {
+  display: block !important;
+  width: 100% !important;
+  height: 33px !important;
+  line-height: 33px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  background: #34271f !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  -webkit-overflow-scrolling: auto !important;
+  scrollbar-width: none !important;
+}
+html.yh-w-mo #yh-ticker #yh-tk-sv::-webkit-scrollbar {
+  display: none !important;
+}
+html.yh-w-mo #yh-ticker #yh-tk-sv .yh-sv-in {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  height: 33px !important;
+  line-height: 33px !important;
+  white-space: nowrap !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+html.yh-w-mo #yh-ticker #yh-tk-sv .yh-sv-i {
+  flex: 0 0 auto !important;
+  display: inline-block !important;
+  padding: 0 36px !important;
+  height: 33px !important;
+  line-height: 33px !important;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.1px !important;
+  color: #f8f3ec !important;
+  white-space: nowrap !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
