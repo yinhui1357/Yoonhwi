@@ -1,0 +1,46 @@
+<!-- YOONHWI INTRO SPLASH v1 (CDN fallback) -->
+<style id="yh-intro-style">
+html.yh-intro-on,html.yh-intro-on body{overflow:hidden!important}
+#yh-intro-overlay{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#fff;z-index:2147483640;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:yhIntroSafety .01s linear 2.2s forwards}
+#yh-intro-overlay.yh-intro-hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#yh-intro-overlay .yh-intro-logo{width:108px;height:108px;object-fit:contain;opacity:0;transform:scale(.95);animation:yhIntroLogo .65s cubic-bezier(.22,.61,.36,1) .05s forwards;user-select:none;-webkit-user-drag:none}
+#yh-intro-overlay .yh-intro-bar{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:88px;height:2px;background:#ebe8e4;overflow:hidden;border-radius:2px}
+#yh-intro-overlay .yh-intro-bar>i{display:block;height:100%;width:0;background:#2d2826;border-radius:2px;animation:yhIntroBar 1.05s cubic-bezier(.4,0,.2,1) .05s forwards}
+@media(max-width:768px){
+  #yh-intro-overlay .yh-intro-logo{width:86px;height:86px}
+  #yh-intro-overlay .yh-intro-bar{width:68px;bottom:56px}
+}
+@keyframes yhIntroLogo{to{opacity:1;transform:scale(1)}}
+@keyframes yhIntroBar{to{width:100%}}
+@keyframes yhIntroSafety{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<script id="yh-intro-script">
+(function(){
+  try{
+    var force=/(?:\?|&)intro=1(?:&|$)/.test(location.search);
+    var seen=false;
+    try{seen=sessionStorage.getItem('yh_intro_v1')==='1';}catch(e){}
+    if(seen&&!force)return;
+    var root=document.documentElement;
+    root.classList.add('yh-intro-on');
+    var el=document.createElement('div');
+    el.id='yh-intro-overlay';
+    el.setAttribute('aria-hidden','true');
+    el.innerHTML='<img class="yh-intro-logo" src="https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@main/yh-site/yh-intro-outline.webp" alt="YOONHWI" width="108" height="108" decoding="sync"><div class="yh-intro-bar"><i></i></div>';
+    var closed=false;
+    function closeIntro(){
+      if(closed)return;closed=true;
+      try{sessionStorage.setItem('yh_intro_v1','1');}catch(e){}
+      el.classList.add('yh-intro-hide');
+      root.classList.remove('yh-intro-on');
+      setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el);},520);
+    }
+    el.addEventListener('click',closeIntro);
+    (document.body||root).appendChild(el);
+    setTimeout(closeIntro,1200);
+  }catch(e){
+    try{document.documentElement.classList.remove('yh-intro-on');}catch(_){}
+  }
+})();
+</script>
+<!-- /YOONHWI INTRO SPLASH v1 -->
