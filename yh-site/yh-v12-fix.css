@@ -1,0 +1,16 @@
+/* v12 fix1 : restore display (nochrome selector scoping bug) + sidebar trim */
+#yh-bottom-band{display:none;}
+html.yh-w-pc #yh-bottom-band,html.yh-has-tabbar #yh-bottom-band{display:block!important;}
+html.yh-w-pc:not(.yh-has-tabbar) div#yh-live-clock{display:block!important;}
+html.yh-has-tabbar div#yh-live-clock{display:flex!important;}
+#yh-bgm-toggle{display:flex!important;}
+#yh-bgm-li{display:list-item!important;}
+#yh-snow-v2-canvas{display:block!important;}
+#yh-weather-widget{display:flex!important;}
+#yh-weather-fx-canvas{display:block!important;}
+html.yh-has-tabbar #yh-tabbar{display:flex!important;}
+#yh-pc-wide{display:block!important;}
+.icon_set{display:block!important;}
+html.yh-w-pc #left_menu .white{padding-top:14px!important;}
+html.yh-w-pc #left_menu .yh-sb-div{margin:9px 6px 8px!important;}
+html.yh-nochrome :is(#yh-ticker,#yh-bottom-band,#yh-live-clock,#yh-bgm-toggle,#yh-bgm-li,#yh-snow-v2-canvas,#yh-weather-widget,#yh-weather-fx-canvas,#yh-tabbar,#yh-pc-wide,#yh-bgm-embed-btn,#yh-bgm-embed-box,#yh-snow-canvas,#yh-bgm-btn,#yh-bgm-tip,.icon_set,#yh-ticker-host,#yh-bgm-js){display:none!important;}
