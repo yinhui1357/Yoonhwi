@@ -37,7 +37,7 @@ html.yh-w-pc.yh-pb-ready #yh-bottom-band {
   z-index: 99980 !important;
 }
 html.yh-w-pc.yh-pb-ready #container {
-  padding-top: 218px !important; /* 40px fixed ticker + 120px big-logo row + 58px nav bar = 218px */
+  padding-top: 202px !important; /* 40px fixed ticker + 104px HD logo row + 58px nav bar = 202px */
   margin-top: 0 !important;
 }
 html.yh-w-pc.yh-pb-ready #header {
@@ -45,7 +45,7 @@ html.yh-w-pc.yh-pb-ready #header {
 }
 html.yh-w-pc.yh-pb-ready #yh-weather-widget {
   position: fixed !important;
-  top: 52px !important;
+  top: 46px !important;
   left: 30px !important;
   right: auto !important;
   z-index: 99992 !important;
@@ -53,17 +53,17 @@ html.yh-w-pc.yh-pb-ready #yh-weather-widget {
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  height: 96px !important;
+  height: 92px !important;
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
   pointer-events: auto !important;
 }
 html.yh-w-pc.yh-pb-ready #yh-weather-widget img {
-  width: 72px !important;
-  height: 72px !important;
-  max-width: 72px !important;
-  max-height: 72px !important;
+  width: 70px !important;
+  height: 70px !important;
+  max-width: 70px !important;
+  max-height: 70px !important;
   object-fit: contain !important;
   display: block !important;
 }
@@ -99,11 +99,11 @@ html.yh-w-pc #yh-pb-shell {
   box-sizing: border-box !important;
 }
 
-/* Row 1: Centered real YH YOONHWI logo (~2x BIG: height 92px, width ~400px inside 120px row) — weather floats cleanly on left */
+/* Row 1: Centered 4x HD YH YOONHWI logo (height 70px, width ~304px inside 104px row) — weather matches 70px circle */
 html.yh-w-pc #yh-pb-logorow {
   position: relative !important;
   width: 100% !important;
-  height: 120px !important;
+  height: 104px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -118,9 +118,9 @@ html.yh-w-pc #yh-pb-logo-a {
   cursor: pointer !important;
 }
 html.yh-w-pc #yh-pb-logo-a img {
-  height: 92px !important;
+  height: 70px !important;
   width: auto !important;
-  max-width: 460px !important;
+  max-width: 340px !important;
   display: block !important;
   object-fit: contain !important;
 }

@@ -7,7 +7,7 @@
   } catch (e) {}
 
   var html = document.documentElement;
-  var LOGO_URL = 'https://yoonhwi.com/web/upload/category/logo/v2_dac522003adf33728819af8a85ca4d53_j5kxmxflNR_top.jpg';
+  var LOGO_URL = 'https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@f0644336840b5b65d0a950398e468921efd34562/yh-site/yh-logo-black-hd.png';
   var CATS = [
     { label: '\ub2f9\uc77c\ucd9c\uace0', href: '/product/list.html?cate_no=81', dot: true },
     { label: '\ucc9c\uc5f0\uac00\uc8fd\u00b7\uac00\ubc29', href: '/category/\uc5ec\uc131\uac00\ubc29/24/' },
