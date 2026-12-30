@@ -13,8 +13,31 @@ html.yh-w-pc #footer {
   width: 100% !important;
   box-sizing: border-box !important;
 }
+html.yh-w-pc.yh-pb-ready #yh-ticker,
+html.yh-w-pc.yh-pb-ready .yh-ticker-wrap#yh-ticker {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0 !important;
+  z-index: 99995 !important;
+  box-sizing: border-box !important;
+}
+html.yh-w-pc.yh-pb-ready #yh-bottom-band {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  z-index: 99980 !important;
+}
 html.yh-w-pc.yh-pb-ready #container {
-  padding-top: 144px !important; /* #container starts below 40px ticker; shell is 86px + 58px = 144px */
+  padding-top: 184px !important; /* 40px fixed ticker + 86px logo row + 58px nav bar = 184px (0px gap at ANY scrollY!) */
   margin-top: 0 !important;
 }
 html.yh-w-pc.yh-pb-ready #header {

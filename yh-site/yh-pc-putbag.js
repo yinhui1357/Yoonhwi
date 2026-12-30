@@ -234,6 +234,17 @@
       lm.addEventListener('mouseover', placeSub, true);
     }
 
+    /* Dock #yh-ticker directly under <body> so position:fixed top:0 stays rock-solid while scrolling */
+    function dockTicker() {
+      var tk = document.getElementById('yh-ticker');
+      if (tk && tk.parentNode && tk.parentNode !== document.body) {
+        document.body.insertBefore(tk, document.body.firstChild);
+      }
+    }
+    dockTicker();
+    setTimeout(dockTicker, 600);
+    setTimeout(dockTicker, 1800);
+
     html.classList.add('yh-pb-ready');
     return true;
   }
