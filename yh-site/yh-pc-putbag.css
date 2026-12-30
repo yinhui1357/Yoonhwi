@@ -37,7 +37,7 @@ html.yh-w-pc.yh-pb-ready #yh-bottom-band {
   z-index: 99980 !important;
 }
 html.yh-w-pc.yh-pb-ready #container {
-  padding-top: 202px !important; /* 40px fixed ticker + 104px HD logo row + 58px nav bar = 202px */
+  padding-top: 234px !important; /* 40px fixed ticker + 136px logo/XL-weather row + 58px nav bar = 234px */
   margin-top: 0 !important;
 }
 html.yh-w-pc.yh-pb-ready #header {
@@ -46,15 +46,15 @@ html.yh-w-pc.yh-pb-ready #header {
 html.yh-w-pc.yh-pb-ready #yh-weather-widget {
   position: fixed !important;
   top: 40px !important;
-  left: 34px !important;
+  left: 30px !important;
   right: auto !important;
   z-index: 99996 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 96px !important;
-  height: 104px !important;
+  width: 132px !important;
+  height: 136px !important;
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
@@ -62,20 +62,21 @@ html.yh-w-pc.yh-pb-ready #yh-weather-widget {
 }
 html.yh-w-pc.yh-pb-ready #yh-weather-widget img,
 html.yh-w-pc.yh-pb-ready #yh-weather-icon {
-  width: 84px !important;
-  height: 84px !important;
-  max-width: 84px !important;
-  max-height: 84px !important;
+  width: 118px !important;
+  height: 118px !important;
+  max-width: 118px !important;
+  max-height: 118px !important;
   object-fit: contain !important;
   display: block !important;
 }
 html.yh-w-pc.yh-pb-ready #yh-weather-widget span,
-html.yh-w-pc.yh-pb-ready #yh-weather-widget .yh-w-temp {
-  font-size: 13px !important;
+html.yh-w-pc.yh-pb-ready #yh-weather-widget .yh-w-temp,
+html.yh-w-pc.yh-pb-ready #yh-weather-temp {
+  font-size: 15px !important;
   font-weight: 700 !important;
-  line-height: 1.1 !important;
+  line-height: 1.05 !important;
   color: #2b211c !important;
-  margin-top: 1px !important;
+  margin-top: -6px !important;
 }
 html.yh-w-pc #container .yh-hero7,
 html.yh-w-pc .yh-hero7,
@@ -101,11 +102,11 @@ html.yh-w-pc #yh-pb-shell {
   box-sizing: border-box !important;
 }
 
-/* Row 1: Centered 4x HD YH YOONHWI logo (height 70px, width ~304px inside 104px row) — weather matches 70px circle */
+/* Row 1: Centered 4x HD YH YOONHWI logo (height 70px) inside 136px row — XL 118px weather icon visibly larger than 70px circle */
 html.yh-w-pc #yh-pb-logorow {
   position: relative !important;
   width: 100% !important;
-  height: 104px !important;
+  height: 136px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
