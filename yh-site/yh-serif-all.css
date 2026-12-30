@@ -1,0 +1,86 @@
+/* YH Global Luxury Serif (PC + Mobile shared): Matches 032-710-6286 font ('Cormorant Garamond' + 'Noto Serif KR') across ALL Korean text, prices, numbers, menus, buttons! */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
+
+:root {
+  --yh-serif: 'Cormorant Garamond', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+}
+
+html,
+body,
+body#main,
+body * {
+  font-family: var(--yh-serif) !important;
+}
+
+/* Preserve system/icon fonts so glyphs never break */
+.fa, .fas, .far, .fab, .xi, [class^="xi-"], [class*=" xi-"], .material-icons, .glyphicon,
+i[class*="icon"], i[class*="fa-"], i[class*="xi-"] {
+  font-family: revert !important;
+}
+
+/* Explicit high-specificity overrides for earlier Pretendard/Lato rules on PC & Mobile */
+html body#main,
+html body#main .yh-tcard-name,
+html body#main .yh-tcard-price,
+html body#main .yh-tcard-price .yh-pnum,
+html body#main .yh-tcard-price .yh-pwon,
+html body#main .yh-clean-title,
+html body#main .yh-clean-sub,
+html body#main .yh-clean-count,
+html body#main .yh-tabs-title,
+html body#main .yh-tab,
+html body#main .yh-clean-msg,
+html body#main .yh-quick-icons a,
+html body#main #yh-quick-icons > a,
+html body#main .yh-chip,
+html body#main .yh-eyebrow,
+html body#main .yh-craft-sub,
+html body#main .yh-craft-title,
+html body#main .yh-kicker,
+html body#main .yh-clabel,
+html body #yh-pb-shell,
+html body #yh-pb-shell a,
+html body #yh-pb-shell button,
+html body #yh-pb-shell input,
+html body #yh-pb-bar a,
+html body #left_menu,
+html body #left_menu a,
+html body #left_menu li,
+html body #left_menu #category .sub-category ul li > a,
+html body #aside,
+html body #aside a,
+html body #aside li,
+html body #header nav.xans-layout-mobilenavigation a,
+html body #yh-ticker,
+html body #yh-ticker span,
+html body #yh-bottom-band,
+html body #yh-bottom-band span,
+html body #yh-live-clock,
+html body #yh-weather-widget span,
+html body .prdList .name a,
+html body .prdList .spec li,
+html body .prdList .price,
+html body .xans-product-detail,
+html body .xans-product-detail *,
+html body button,
+html body input,
+html body select,
+html body textarea {
+  font-family: var(--yh-serif) !important;
+}
+
+/* Keep crisp weight for prices & small Korean labels (serif strokes look slightly thinner than gothic) */
+html body .yh-tcard-price .yh-pnum {
+  font-size: 21px !important;
+  font-weight: 700 !important;
+}
+html body .yh-tcard-price .yh-pwon {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html body #yh-quick-icons > a,
+html body .prdList .name a,
+html body #yh-pb-bar a,
+html body #header nav.xans-layout-mobilenavigation a {
+  font-weight: 600 !important;
+}
