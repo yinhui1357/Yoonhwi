@@ -54,11 +54,42 @@
   }
 
   function getMaster() {
-    if (master && master.parentNode) return master;
-    var existing = document.getElementById('yh-bgm-fr-audio');
-    if (existing) { master = existing; return master; }
+    if (master && master.parentNode && master.id === 'yh-bgm-auto-audio') {
+      if ((master.src || '').indexOf('yh-bgm-french-cafe.mp3') === -1) {
+        try { master.removeAttribute('crossorigin'); master.src = NEW_URL; master.loop = true; } catch (e) {}
+      }
+      return master;
+    }
+    var existing = document.querySelectorAll('audio#yh-bgm-auto-audio');
+    if (existing.length > 0) {
+      var keep = existing[0];
+      for (var j = 1; j < existing.length; j++) {
+        try { existing[j].pause(); existing[j].muted = true; existing[j].src = ''; existing[j].parentNode && existing[j].parentNode.removeChild(existing[j]); } catch (e) {}
+      }
+      try {
+        keep.removeAttribute('crossorigin');
+        if ((keep.src || '').indexOf('yh-bgm-french-cafe.mp3') === -1) keep.src = NEW_URL;
+        keep.loop = true;
+        keep.preload = 'auto';
+        keep.volume = 0.42;
+        keep.muted = false;
+        keep.setAttribute('playsinline', '');
+        keep.setAttribute('webkit-playsinline', '');
+      } catch (e) {}
+      if (!keep.parentNode) (document.body || document.documentElement).appendChild(keep);
+      master = keep;
+      if (!master.__yhFrBound) {
+        master.__yhFrBound = true;
+        master.addEventListener('play', syncBtn);
+        master.addEventListener('playing', syncBtn);
+        master.addEventListener('pause', syncBtn);
+        master.addEventListener('ended', syncBtn);
+      }
+      silenceAllExcept(master);
+      return master;
+    }
     var a = document.createElement('audio');
-    a.id = 'yh-bgm-fr-audio';
+    a.id = 'yh-bgm-auto-audio';
     a.src = NEW_URL;
     a.loop = true;
     a.preload = 'auto';
@@ -67,6 +98,7 @@
     a.setAttribute('webkit-playsinline', '');
     (document.body || document.documentElement).appendChild(a);
     master = a;
+    master.__yhFrBound = true;
     a.addEventListener('play', syncBtn);
     a.addEventListener('playing', syncBtn);
     a.addEventListener('pause', syncBtn);
@@ -94,7 +126,7 @@
   var origPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     if (this.tagName === 'AUDIO') {
-      if (this !== master && this.id !== 'yh-bgm-fr-audio') {
+      if (this !== master && this.id !== 'yh-bgm-auto-audio') {
         swapUrl(this);
         try { this.pause(); this.muted = true; } catch (e) {}
         if (!isStopped()) {
