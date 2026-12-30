@@ -1,0 +1,22 @@
+/* v12 fix4 : dock #yh-ticker into #header normal flow (kill vertical bounce on iOS) */
+html.yh-w-mo #yh-ticker.yh-tk-inflow{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0 auto!important;
+  width:100%!important;
+  max-width:850px!important;
+  height:33px!important;
+  line-height:33px!important;
+  z-index:2!important;
+  transform:none!important;
+}
+html.yh-w-mo #header{
+  overflow:visible!important;
+}
+html.yh-w-mo #header nav.xans-layout-mobilenavigation{
+  margin-top:0!important;
+  padding-top:8px!important;
+}
