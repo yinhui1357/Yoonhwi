@@ -1,0 +1,57 @@
+/* v12 fix5 : Mobile top ticker -> ZERO-jitter opacity fade rotator (no marquee, no translate3d, no will-change) */
+html.yh-w-mo #yh-ticker,
+html.yh-w-mo #yh-ticker.yh-tk-inflow {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 850px !important;
+  height: 33px !important;
+  line-height: 33px !important;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  background: #34271f !important;
+  color: #f8f3ec !important;
+  overflow: hidden !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  z-index: 2 !important;
+}
+html.yh-w-mo #yh-ticker .yh-ticker-track {
+  display: none !important;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+html.yh-w-mo #yh-ticker #yh-tk-fade {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 33px !important;
+  text-align: center !important;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.1px !important;
+  color: #f8f3ec !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: opacity 0.35s ease !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+html.yh-w-mo #yh-ticker #yh-tk-fade.yh-fade-out {
+  opacity: 0 !important;
+}
