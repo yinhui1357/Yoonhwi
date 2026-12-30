@@ -1,0 +1,321 @@
+/* YH PC Putbag-style Horizontal Nav + Collapsible Royal Burgundy Wine Drawer (PC ONLY) */
+
+/* 1. Full-width PC canvas when sidebar is collapsed (default) */
+html.yh-w-pc body,
+html.yh-w-pc #wrap,
+html.yh-w-pc #container,
+html.yh-w-pc #contents,
+html.yh-w-pc #footer {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  left: auto !important;
+  max-width: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+html.yh-w-pc #header {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+html.yh-w-pc #header > a#yh-top-logo-link {
+  left: 50% !important;
+  right: auto !important;
+  width: 280px !important;
+  transform: translateX(-50%) !important;
+}
+html.yh-w-pc #container .yh-hero7,
+html.yh-w-pc .yh-hero7,
+html.yh-w-pc #yh-pc-wide {
+  margin-left: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+/* Hide old oversized capsule nav row on PC when putbag bar is active (logo & weather stay untouched!) */
+html.yh-w-pc.yh-pb-ready #yh-v10-nav-row,
+html.yh-w-pc.yh-pb-ready .yh-ko-nav-wrap,
+html.yh-w-pc.yh-pb-ready #header .top_menu,
+html.yh-w-pc.yh-pb-ready #header .xans-layout-statelogoff,
+html.yh-w-pc.yh-pb-ready #header .xans-layout-statelogon {
+  display: none !important;
+}
+
+/* 2. Putbag-style sleek horizontal navigation bar */
+html.yh-w-pc #yh-pb-bar {
+  position: relative !important;
+  z-index: 90 !important;
+  width: 100% !important;
+  height: 52px !important;
+  background: #fdfbf9 !important;
+  border-top: 1px solid #e7dfd6 !important;
+  border-bottom: 1px solid #e3d9ce !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 36px !important;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif !important;
+  clear: both !important;
+}
+html.yh-w-pc #yh-pb-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+html.yh-w-pc #yh-pb-btn {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin-right: 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  flex: 0 0 40px !important;
+  transition: background 0.18s ease !important;
+}
+html.yh-w-pc #yh-pb-btn:hover {
+  background: rgba(86, 26, 36, 0.08) !important;
+}
+html.yh-w-pc #yh-pb-btn span {
+  display: block !important;
+  width: 22px !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: #2f231e !important;
+  transition: background 0.18s ease !important;
+}
+html.yh-w-pc #yh-pb-btn:hover span,
+html.yh-w-pc.yh-pb-open #yh-pb-btn span {
+  background: #561a24 !important;
+}
+html.yh-w-pc #yh-pb-cats {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.yh-w-pc #yh-pb-cats li {
+  display: inline-flex !important;
+  align-items: center !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+html.yh-w-pc #yh-pb-cats li + li::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 1px !important;
+  height: 13px !important;
+  background: #d7ccc0 !important;
+  margin: 0 14px !important;
+  flex: 0 0 1px !important;
+}
+html.yh-w-pc #yh-pb-cats li a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.2px !important;
+  color: #2b211c !important;
+  text-decoration: none !important;
+  padding: 6px 2px !important;
+  transition: color 0.16s ease !important;
+}
+html.yh-w-pc #yh-pb-cats li a:hover {
+  color: #561a24 !important;
+}
+html.yh-w-pc #yh-pb-cats li a.yh-pb-accent {
+  color: #6b1d2b !important;
+  font-weight: 700 !important;
+}
+html.yh-w-pc #yh-pb-cats li a.yh-pb-dot::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: #b0283c !important;
+  margin-left: 4px !important;
+  margin-bottom: 10px !important;
+}
+html.yh-w-pc #yh-pb-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex: 0 0 auto !important;
+  margin-left: 20px !important;
+}
+html.yh-w-pc #yh-pb-right a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #544740 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: color 0.16s ease !important;
+}
+html.yh-w-pc #yh-pb-right a:hover {
+  color: #561a24 !important;
+}
+html.yh-w-pc #yh-pb-right a.yh-pb-cart {
+  font-weight: 700 !important;
+  color: #34271f !important;
+}
+html.yh-w-pc #yh-pb-cart-cnt {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 19px !important;
+  height: 19px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: #561a24 !important;
+  color: #fcf6ee !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+/* 3. Dim backdrop when wine drawer is open */
+html.yh-w-pc #yh-pb-dim {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999990 !important;
+  background: rgba(20, 8, 10, 0.48) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease !important;
+  backdrop-filter: blur(1.5px) !important;
+}
+html.yh-w-pc.yh-pb-open #yh-pb-dim {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* 4. Royal Burgundy wine slide-out drawer (#left_menu) */
+html.yh-w-pc #left_menu {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 280px !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  z-index: 999995 !important;
+  transform: translateX(-108%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.22s ease !important;
+  overflow: hidden !important;
+}
+html.yh-w-pc.yh-pb-open #left_menu {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+html.yh-w-pc #left_menu .overflow {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  padding-top: 12px !important;
+  padding-bottom: 24px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+}
+
+/* Close X button inside wine drawer */
+html.yh-w-pc #yh-pb-close {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 10 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid rgba(232, 202, 148, 0.48) !important;
+  border-radius: 50% !important;
+  background: rgba(58, 16, 24, 0.65) !important;
+  color: #e8ca94 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: background 0.16s ease, color 0.16s ease !important;
+}
+html.yh-w-pc #yh-pb-close:hover {
+  background: #fcf6ee !important;
+  color: #561a24 !important;
+  border-color: #fcf6ee !important;
+}
+
+/* User request: White inner box with WINE-colored text for highlighted/active menu + Kakao pill */
+html.yh-w-pc #left_menu #category ul li.yh-sb-best > a,
+html.yh-w-pc #left_menu #category ul li > a:hover,
+html.yh-w-pc #left_menu .xans-layout-boardinfo li a:hover {
+  background: #fcf6ee !important;
+  border-color: #fcf6ee !important;
+  color: #561a24 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(18, 4, 8, 0.25) !important;
+}
+html.yh-w-pc #left_menu #category ul li.yh-sb-best > a::after,
+html.yh-w-pc #left_menu #category ul li > a:hover::after,
+html.yh-w-pc #left_menu .xans-layout-boardinfo li a:hover::after {
+  color: #561a24 !important;
+}
+html.yh-w-pc #left_menu #category ul li.yh-sb-best > a::before,
+html.yh-w-pc #left_menu #category ul li > a:hover::before {
+  border-color: #561a24 !important;
+  background-color: #561a24 !important;
+}
+html.yh-w-pc #left_menu .red .cs li.kakao {
+  background: #fcf6ee !important;
+  border: 1px solid #fcf6ee !important;
+  color: #561a24 !important;
+  box-shadow: 0 4px 12px rgba(18, 4, 8, 0.24) !important;
+}
+html.yh-w-pc #left_menu .red .cs li.kakao span {
+  color: #561a24 !important;
+}
+html.yh-w-pc #left_menu .red .cs li.kakao a {
+  color: #561a24 !important;
+  text-decoration: none !important;
+}
+html.yh-w-pc #left_menu #category ul li > a {
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 14px !important;
+  margin-bottom: 4px !important;
+}
+html.yh-w-pc #left_menu .xans-layout-boardinfo li a {
+  height: 33px !important;
+  line-height: 33px !important;
+  font-size: 13.5px !important;
+}
+html.yh-w-pc #left_menu .white {
+  padding: 20px 18px 0 !important;
+}
+html.yh-w-pc #left_menu .red {
+  padding: 0 18px 20px !important;
+}
