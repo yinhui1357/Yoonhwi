@@ -1,33 +1,23 @@
-/* YH Quick Icons v1 JS: Insert 배송조회 right after 당일 출고 in #yh-quick-icons + remove 공지사항·문의게시판·리뷰 row */
+/* YH Quick Icons v2 JS: ZERO MutationObserver, ZERO removeChild — just insert 배송조회 right after 당일 출고! CSS hides old CS row at 0% CPU. */
 (function () {
-  if (window.__yhQuick6) return;
-  window.__yhQuick6 = true;
+  if (window.__yhQuick6v2) return;
+  window.__yhQuick6v2 = true;
 
   var DELIVERY_URL = 'https://www.ilogen.com/web/personal/tkSearch';
   var DELIVERY_IMG = 'https://yoonhwi.com/web/upload/yh-cs-2-delivery.png';
 
-  function apply() {
-    /* 1. Hide/remove old CS row (공지사항 · 배송조회 · 문의게시판 · 리뷰) */
-    var oldRows = document.querySelectorAll('#yh-cs-icons, #yh-cs-row, .yh-cs-icons');
-    for (var i = 0; i < oldRows.length; i++) {
-      var el = oldRows[i];
-      el.style.setProperty('display', 'none', 'important');
-      if (el.parentNode) el.parentNode.removeChild(el);
-    }
-
-    /* 2. Ensure 배송조회 sits right AFTER 당일 출고 inside #yh-quick-icons */
+  function insertDelivery() {
     var box = document.getElementById('yh-quick-icons');
-    if (!box) return;
-    if (document.getElementById('yh-q-delivery')) return;
+    if (!box) return false;
+    if (document.getElementById('yh-q-delivery')) return true;
 
     var anchors = box.querySelectorAll(':scope > a');
-    if (!anchors.length) return;
+    if (!anchors.length) return false;
 
-    /* Remove any duplicate 배송조회 link already inside */
     for (var j = 0; j < anchors.length; j++) {
       if ((anchors[j].textContent || '').indexOf('배송') !== -1) {
         anchors[j].id = 'yh-q-delivery';
-        return;
+        return true;
       }
     }
 
@@ -44,25 +34,15 @@
     } else {
       box.appendChild(a);
     }
+    return true;
   }
 
-  apply();
+  insertDelivery();
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', apply);
+    document.addEventListener('DOMContentLoaded', insertDelivery);
   }
-  window.addEventListener('load', apply);
-  setTimeout(apply, 300);
-  setTimeout(apply, 900);
-  setTimeout(apply, 2000);
-
-  if (window.MutationObserver && document.documentElement) {
-    var obs = new MutationObserver(function () {
-      if (document.getElementById('yh-cs-icons') || document.getElementById('yh-cs-row') ||
-          (document.getElementById('yh-quick-icons') && !document.getElementById('yh-q-delivery'))) {
-        apply();
-      }
-    });
-    obs.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { obs.disconnect(); }, 10000);
-  }
+  window.addEventListener('load', insertDelivery);
+  setTimeout(insertDelivery, 400);
+  setTimeout(insertDelivery, 1200);
+  setTimeout(insertDelivery, 2500);
 })();

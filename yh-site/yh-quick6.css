@@ -1,8 +1,8 @@
 /* YH Quick Icons v1 (PC + Mobile shared): Single even 6-icon row (당일출고 · 배송조회 · NEW IN · 베스트 · 특가 SALE · 가죽소품) + remove 공지사항·문의게시판·리뷰 row */
 
-#yh-cs-icons,
-#yh-cs-row,
-.yh-cs-icons {
+div#yh-cs-icons,
+div#yh-cs-row,
+div.yh-cs-icons {
   display: none !important;
   height: 0 !important;
   margin: 0 !important;
