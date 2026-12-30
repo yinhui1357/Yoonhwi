@@ -1,0 +1,76 @@
+/* YH Quick Icons v1 (PC + Mobile shared): Single even 6-icon row (당일출고 · 배송조회 · NEW IN · 베스트 · 특가 SALE · 가죽소품) + remove 공지사항·문의게시판·리뷰 row */
+
+#yh-cs-icons,
+#yh-cs-row,
+.yh-cs-icons {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#yh-quick-icons {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  justify-items: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 16px 8px 18px !important;
+  gap: 4px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+#yh-quick-icons > a {
+  flex: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  color: #2c2521 !important;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.4px !important;
+  white-space: nowrap !important;
+}
+
+#yh-quick-icons > a img {
+  width: clamp(44px, 12.2vw, 56px) !important;
+  height: clamp(44px, 12.2vw, 56px) !important;
+  max-width: none !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 auto 6px !important;
+  object-fit: cover !important;
+}
+
+@media (min-width: 768px) {
+  #yh-quick-icons {
+    max-width: 1320px !important;
+    padding: 36px 28px 30px !important;
+    gap: 18px !important;
+  }
+  #yh-quick-icons > a {
+    max-width: 168px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.2px !important;
+  }
+  #yh-quick-icons > a img {
+    width: clamp(88px, 8.2vw, 126px) !important;
+    height: auto !important;
+    margin: 0 auto 10px !important;
+  }
+}
