@@ -84,3 +84,18 @@ html body #yh-pb-bar a,
 html body #header nav.xans-layout-mobilenavigation a {
   font-weight: 600 !important;
 }
+
+/* Hide duplicate homepage showcase sections on PC & Mobile:
+   '유행 안 타는 기본템' (#yh-timeless-basics) + 'BEST EDIT / 요즘 가장 많이 찾는 가방' (.yh-tabs)
+   Keeps #yh-craft ('합피가 아닌 진짜 천연 소가죽') and #yh-all-bags ('전체 컬렉션 · 71' + filter chips + all products)! */
+html body #yh-timeless-basics,
+html body #yh-tabs,
+html body section.yh-tabs,
+html body div.yh-tabs,
+html body #yh-best-edit {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
