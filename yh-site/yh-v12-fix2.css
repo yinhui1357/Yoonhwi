@@ -1,0 +1,13 @@
+/* v12 fix2 : mobile detail (ticker smooth GPU, bottom C-strip visible + orderFixArea lift, icon_set above buy bar) */
+@keyframes yhTKSmooth{0%{transform:translate3d(0,0,0);}100%{transform:translate3d(-50%,0,0);}}
+html.yh-w-mo #yh-ticker{height:33px!important;line-height:33px!important;transform:translateZ(0);backface-visibility:hidden;}
+html.yh-w-mo #yh-ticker .yh-ticker-track{height:33px!important;line-height:33px!important;animation:yhTKSmooth 20s linear infinite!important;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform;}
+html.yh-w-mo #yh-ticker .yh-ticker-track .yh-tk-i{line-height:33px!important;}
+@keyframes yhCBSmooth{0%{transform:translate3d(0,0,0);}100%{transform:translate3d(-50%,0,0);}}
+html.yh-mo-detail #yh-bottom-band{display:block!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:9990!important;height:28px!important;line-height:28px!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;box-sizing:content-box!important;}
+html.yh-mo-detail #yh-bottom-band>div{animation:yhCBSmooth 18s linear infinite!important;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform;}
+html.yh-mo-detail #yh-bottom-band span{font-size:12.5px!important;font-weight:700!important;line-height:28px!important;color:#e8cfa4!important;}
+html.yh-mo-detail #orderFixArea{bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;}
+html.yh-mo-detail body{padding-bottom:120px!important;}
+html.yh-mo-detail #yh-bgm-li{display:list-item!important;}
+html.yh-mo-detail #yh-bgm-toggle{display:flex!important;}
