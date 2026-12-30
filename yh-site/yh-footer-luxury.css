@@ -140,11 +140,11 @@ html.yh-ft-ready #footer > .inner {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-/* 3-column grid on PC, 1-column stack on Mobile */
+/* 3-column grid on PC (wider Company Info col so full address fits cleanly on 1 line!), 1-column stack on Mobile */
 .yhf-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: 1fr 1fr 1.32fr;
+  gap: 28px;
   align-items: start;
 }
 
@@ -271,12 +271,19 @@ html.yh-ft-ready #footer > .inner {
 }
 .yhf-info-list li {
   display: grid;
-  grid-template-columns: 82px 1fr;
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: 6px 10px;
   margin: 0 0 6px;
   font-size: 13px;
   line-height: 1.55;
   color: var(--yhf-muted);
+  word-break: keep-all !important;
+  overflow-wrap: break-word;
+}
+@media (min-width: 769px) {
+  .yhf-info-list li:last-child span:last-child {
+    white-space: nowrap !important;
+  }
 }
 .yhf-info-list li span:first-child {
   color: var(--yhf-dim);
