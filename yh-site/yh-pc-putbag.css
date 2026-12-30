@@ -45,25 +45,27 @@ html.yh-w-pc.yh-pb-ready #header {
 }
 html.yh-w-pc.yh-pb-ready #yh-weather-widget {
   position: fixed !important;
-  top: 46px !important;
-  left: 30px !important;
+  top: 40px !important;
+  left: 34px !important;
   right: auto !important;
-  z-index: 99992 !important;
+  z-index: 99996 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  height: 92px !important;
+  width: 96px !important;
+  height: 104px !important;
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
   pointer-events: auto !important;
 }
-html.yh-w-pc.yh-pb-ready #yh-weather-widget img {
-  width: 70px !important;
-  height: 70px !important;
-  max-width: 70px !important;
-  max-height: 70px !important;
+html.yh-w-pc.yh-pb-ready #yh-weather-widget img,
+html.yh-w-pc.yh-pb-ready #yh-weather-icon {
+  width: 84px !important;
+  height: 84px !important;
+  max-width: 84px !important;
+  max-height: 84px !important;
   object-fit: contain !important;
   display: block !important;
 }
