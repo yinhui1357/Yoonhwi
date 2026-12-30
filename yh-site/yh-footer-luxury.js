@@ -110,7 +110,7 @@
       + '        <li><span>회사명 &middot; 대표</span><span>별이컴퍼니 &middot; 윤휘</span></li>'
       + '        <li><span>사업자번호</span><span>208-48-00625<a href="http://www.ftc.go.kr/bizCommPop.do?wrkr_no=2084800625" target="_blank" rel="noopener">[사업자정보확인]</a></span></li>'
       + '        <li><span>통신판매번호</span><span>제 2022-경기부천-2022호</span></li>'
-      + '        <li><span>주소</span><span>경기도 부천시 원미구 도당동 별이컴퍼니</span></li>'
+      + '        <li><span>주소</span><span>경기 부천시 원미구 도당동 21-3 4층 별이컴퍼니</span></li>'
       + '      </ul>'
       + '    </div>'
       + '  </div>'
