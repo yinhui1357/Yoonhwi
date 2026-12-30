@@ -265,10 +265,10 @@
         + '<div class="yh-quick-icons" id="yh-quick-icons">'
         + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-icon-1-shipping.png" alt="당일 출고">당일 출고 \u203A</a>'
         + '<a id="yh-q-delivery" href="https://www.ilogen.com/web/personal/tkSearch" target="_blank" rel="noopener"><img src="' + IMG + 'yh-cs-2-delivery.png" alt="배송조회">배송조회 \u203A</a>'
-        + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-icon-2-new.png" alt="NEW IN">NEW IN \u203A</a>'
-        + '<a href="/product/list.html?cate_no=81"><img src="' + IMG + 'yh-icon-3-best.png" alt="베스트">베스트 \u203A</a>'
-        + '<a href="/product/list.html?cate_no=80"><img src="' + IMG + 'yh-icon-4-sale.png" alt="특가 SALE">특가 SALE \u203A</a>'
-        + '<a href="/product/list.html?cate_no=133"><img src="' + IMG + 'yh-icon-5-acc.png" alt="가죽소품">가죽소품 \u203A</a>'
+        + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-icon-2-new-v2.png" alt="NEW IN">NEW IN \u203A</a>'
+        + '<a href="/product/list.html?cate_no=81"><img src="' + IMG + 'yh-icon-3-best-v2.png" alt="베스트">베스트 \u203A</a>'
+        + '<a href="/product/list.html?cate_no=80"><img src="' + IMG + 'yh-icon-4-sale-v2.png" alt="특가 SALE">특가 SALE \u203A</a>'
+        + '<a href="/product/list.html?cate_no=133"><img src="' + IMG + 'yh-icon-5-small-v2.png" alt="가죽소품">가죽소품 \u203A</a>'
         + '</div>';
       contents.insertBefore(wrap, contents.firstChild);
     }
