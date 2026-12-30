@@ -245,6 +245,36 @@
     setTimeout(dockTicker, 600);
     setTimeout(dockTicker, 1800);
 
+    /* Ensure PC category/list pages (/product/list.html, /category/*) also display the 3 brand cards + 6 quick icons row! */
+    function ensureCategoryShowcase() {
+      var p = location.pathname || '';
+      var isCat = (p.indexOf('/product/list.html') !== -1 || p.indexOf('/category/') !== -1);
+      if (!isCat) return;
+      if (document.getElementById('yh-brand-cards') || document.getElementById('yh-quick-icons')) return;
+      var contents = document.getElementById('contents') || document.getElementById('container');
+      if (!contents) return;
+      var IMG = 'https://yoonhwi.com/web/upload/';
+      var wrap = document.createElement('div');
+      wrap.id = 'yh-cat-showcase';
+      wrap.innerHTML = ''
+        + '<div class="yh-brand-cards" id="yh-brand-cards">'
+        + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-card-1-leather.jpg" alt="진짜 천연 소가죽"></a>'
+        + '<a href="/product/list.html?cate_no=81"><img src="' + IMG + 'yh-card-2-detail.jpg" alt="꼼꼼한 마감 디테일"></a>'
+        + '<a href="/product/detail.html?product_no=1338"><img src="' + IMG + 'yh-card-3-atelier.jpg" alt="거품 뺀 데일리백"></a>'
+        + '</div>'
+        + '<div class="yh-quick-icons" id="yh-quick-icons">'
+        + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-icon-1-shipping.png" alt="당일 출고">당일 출고 \u203A</a>'
+        + '<a id="yh-q-delivery" href="https://www.ilogen.com/web/personal/tkSearch" target="_blank" rel="noopener"><img src="' + IMG + 'yh-cs-2-delivery.png" alt="배송조회">배송조회 \u203A</a>'
+        + '<a href="/product/list.html?cate_no=79"><img src="' + IMG + 'yh-icon-2-new.png" alt="NEW IN">NEW IN \u203A</a>'
+        + '<a href="/product/list.html?cate_no=81"><img src="' + IMG + 'yh-icon-3-best.png" alt="베스트">베스트 \u203A</a>'
+        + '<a href="/product/list.html?cate_no=80"><img src="' + IMG + 'yh-icon-4-sale.png" alt="특가 SALE">특가 SALE \u203A</a>'
+        + '<a href="/product/list.html?cate_no=133"><img src="' + IMG + 'yh-icon-5-acc.png" alt="가죽소품">가죽소품 \u203A</a>'
+        + '</div>';
+      contents.insertBefore(wrap, contents.firstChild);
+    }
+    ensureCategoryShowcase();
+    setTimeout(ensureCategoryShowcase, 400);
+
     html.classList.add('yh-pb-ready');
     return true;
   }
