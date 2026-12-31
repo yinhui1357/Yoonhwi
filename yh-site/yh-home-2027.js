@@ -1,7 +1,7 @@
 /* ===== YH 2027-01-01 : +3,000P 말풍선 · 드로어 B2B 바 이동/반짝임 · 도매 승인 안내 ===== */
 (function () {
-  if (window.__yhHome2027v2) return;
-  window.__yhHome2027v2 = true;
+  if (window.__yhHome2027v3) return;
+  window.__yhHome2027v3 = true;
   var IS_MO = /^m\./.test(location.hostname);
   var PATH = location.pathname || '';
 
@@ -76,9 +76,12 @@
         box = document.createElement('div');
         box.id = 'yh-biz-approval-notice';
         box.className = 'yh-biz-approval-notice';
-        box.innerHTML = '<strong class="yh-ban-t">도매·주문제작 전용관 이용 안내</strong>'
-          + '<span class="yh-ban-b">사업자 회원가입 직후에는 도매관이 바로 열리지 않습니다. 가입 후 사업자등록증과 가입 아이디를 카카오톡 @윤휘백 또는 032-710-6286으로 보내 주시면, 관리자 확인·승인 후 신상 카탈로그·견적·소싱 문의 게시판이 열립니다.</span>';
         wrap.parentNode.insertBefore(box, wrap.nextSibling);
+      }
+      if (box.getAttribute('data-yh-copy') !== 'v3') {
+        box.setAttribute('data-yh-copy', 'v3');
+        box.innerHTML = '<strong class="yh-ban-t">도매·주문제작 전용관 이용 안내</strong>'
+          + '<span class="yh-ban-b">사업자 회원(개인사업자·법인사업자·기관·단체)으로 가입하시면 도매·주문제작 전용관(신상 카탈로그·견적·소싱 문의)이 가입 즉시 열립니다. 도매 상담: 카카오톡 @윤휘백 또는 032-710-6286</span>';
       }
       if (!joinSync) {
         joinSync = function () {
@@ -116,7 +119,7 @@
       var box = document.createElement('div');
       box.id = 'yh-biz-result-notice';
       box.className = 'yh-biz-result-notice';
-      box.innerHTML = '<strong>도매·주문제작 전용관 안내</strong> 사업자 회원은 사업자등록증과 가입 아이디를 카카오톡 @윤휘백 또는 032-710-6286으로 보내 주시면, 관리자 확인·승인 후 도매관(신상 카탈로그·견적·소싱 문의)이 열립니다.';
+      box.innerHTML = '<strong>도매·주문제작 전용관 안내</strong> 사업자 회원(개인사업자·법인사업자·기관·단체)으로 가입하시면 도매관(신상 카탈로그·견적·소싱 문의)이 바로 열립니다. 문의: 카카오톡 @윤휘백 또는 032-710-6286';
       host.insertBefore(box, host.firstChild);
       try { sessionStorage.removeItem('yh_biz_join'); } catch (e) {}
     } catch (e) {}
@@ -126,19 +129,19 @@
   function strengthenWholesale() {
     try {
       var gnote = document.querySelector('#yhwh-gate .yhwh-gate-note');
-      if (gnote && gnote.getAttribute('data-yh-upd') !== '1') {
-        gnote.setAttribute('data-yh-upd', '1');
-        gnote.textContent = '※ 사업자 회원가입 직후에는 바로 열리지 않으며, 사업자등록증 확인 · 관리자 승인 후 열립니다. (카톡 @윤휘백 · 032-710-6286)';
+      if (gnote && gnote.getAttribute('data-yh-copy') !== 'v3') {
+        gnote.setAttribute('data-yh-copy', 'v3');
+        gnote.textContent = '※ 도매관은 사업자 회원(개인사업자·법인사업자·기관·단체)으로 가입하면 즉시 열립니다. 개인회원으로 가입하셨다면 사업자 회원으로 다시 가입하시거나 카톡 @윤휘백 · 032-710-6286으로 문의해 주세요.';
       }
       var p3 = document.querySelector('#yhwh .yh-mem-p3');
-      if (p3 && p3.getAttribute('data-yh-upd') !== '1') {
-        p3.setAttribute('data-yh-upd', '1');
-        p3.textContent = '※ 사업자 회원가입 직후 바로 열리지 않음 · 사업자등록증 확인 후 관리자 승인 (카톡 @윤휘백 · 032-710-6286)';
+      if (p3 && p3.getAttribute('data-yh-copy') !== 'v3') {
+        p3.setAttribute('data-yh-copy', 'v3');
+        p3.textContent = '※ 사업자 회원가입(개인사업자·법인사업자·기관·단체) 시 즉시 열림 · 문의 카톡 @윤휘백 · 032-710-6286';
       }
       var m2t = document.querySelector('#yhwh .yh-m2t');
-      if (m2t && m2t.getAttribute('data-yh-upd') !== '1') {
-        m2t.setAttribute('data-yh-upd', '1');
-        m2t.textContent = '공지·공장 소식만 공개 · 사업자 회원가입 후 사업자등록증 확인 · 관리자 승인 시 전체 열람 (카톡 @윤휘백 · 032-710-6286)';
+      if (m2t && m2t.getAttribute('data-yh-copy') !== 'v3') {
+        m2t.setAttribute('data-yh-copy', 'v3');
+        m2t.textContent = '공지·공장 소식만 공개 · 사업자 회원가입(개인사업자·법인·기관·단체) 시 즉시 전체 열람';
       }
     } catch (e) {}
   }
