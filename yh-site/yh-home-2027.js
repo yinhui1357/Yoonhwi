@@ -86,7 +86,8 @@
           if (!b) return;
           var sel = form.querySelector('input[name="member_type"]:checked');
           var on = !!sel && sel.value === 'c';
-          b.style.display = on ? '' : 'none';
+          var want = on ? '' : 'none';
+          if (b.style.display !== want) b.style.display = want;
           if (on) { try { sessionStorage.setItem('yh_biz_join', '1'); } catch (e) {} }
         };
         form.addEventListener('change', function (e) {
@@ -125,15 +126,18 @@
   function strengthenWholesale() {
     try {
       var gnote = document.querySelector('#yhwh-gate .yhwh-gate-note');
-      if (gnote && gnote.textContent.indexOf('바로 열리지') < 0) {
+      if (gnote && gnote.getAttribute('data-yh-upd') !== '1') {
+        gnote.setAttribute('data-yh-upd', '1');
         gnote.textContent = '※ 사업자 회원가입 직후에는 바로 열리지 않으며, 사업자등록증 확인 · 관리자 승인 후 열립니다. (카톡 @윤휘백 · 032-710-6286)';
       }
       var p3 = document.querySelector('#yhwh .yh-mem-p3');
-      if (p3 && p3.textContent.indexOf('바로 열리지') < 0) {
+      if (p3 && p3.getAttribute('data-yh-upd') !== '1') {
+        p3.setAttribute('data-yh-upd', '1');
         p3.textContent = '※ 사업자 회원가입 직후 바로 열리지 않음 · 사업자등록증 확인 후 관리자 승인 (카톡 @윤휘백 · 032-710-6286)';
       }
       var m2t = document.querySelector('#yhwh .yh-m2t');
-      if (m2t && m2t.textContent.indexOf('바로') < 0) {
+      if (m2t && m2t.getAttribute('data-yh-upd') !== '1') {
+        m2t.setAttribute('data-yh-upd', '1');
         m2t.textContent = '공지·공장 소식만 공개 · 사업자 회원가입 후 사업자등록증 확인 · 관리자 승인 시 전체 열람 (카톡 @윤휘백 · 032-710-6286)';
       }
     } catch (e) {}
@@ -178,10 +182,80 @@
             line.innerHTML = '<span>이미 가입·승인되셨나요?</span> <a href="' + HUB_LOGIN_URL + '">로그인 →</a>';
             row.parentNode.insertBefore(line, row.nextSibling);
           }
-          line.style.display = '';
+          if (line.style.display !== '') line.style.display = '';
         } else if (line) {
-          line.style.display = 'none';
+          if (line.style.display !== 'none') line.style.display = 'none';
         }
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 7. 모바일 ≡ 드로어 [로그인][회원가입] 오른쪽 [사업자 로그인] + PC 헤더 [사업자 로그인] ---------- */
+  var HUB_LOGIN_URL2 = '/member/login.html?returnUrl=%2Fboard%2Ffree%2Flist.html%3Fboard_no%3D5';
+  var HUB_HOME_URL = '/board/free/list.html?board_no=5';
+  function ensureDrawerBizLogin() {
+    if (!IS_MO) return;
+    try {
+      var aside = document.getElementById('aside');
+      if (!aside) return;
+      var row = null;
+      for (var i = 0; i < aside.children.length; i++) {
+        var c = aside.children[i];
+        if (c.tagName === 'P' && /xans-layout-statelogoff/.test(c.className || '')) { row = c; break; }
+      }
+      if (row) {
+        var a = row.querySelector('a.yhwh-drawer-biz');
+        if (!a) { a = document.createElement('a'); a.className = 'yhwh-drawer-biz'; row.insertBefore(a, row.firstChild); }
+        if (a.getAttribute('data-mode') !== 'in') {
+          a.setAttribute('data-mode', 'in');
+          a.setAttribute('href', HUB_LOGIN_URL2);
+          a.textContent = '사업자 로그인';
+          a.setAttribute('aria-label', '사업자 회원 로그인');
+        }
+        return;
+      }
+      var row2 = null;
+      for (var j = 0; j < aside.children.length; j++) {
+        var c2 = aside.children[j];
+        if (c2.tagName === 'P' && /xans-layout-statelogon/.test(c2.className || '')) { row2 = c2; break; }
+      }
+      if (row2) {
+        var a2 = row2.querySelector('a.yhwh-drawer-biz');
+        if (!a2) { a2 = document.createElement('a'); a2.className = 'yhwh-drawer-biz'; row2.appendChild(a2); }
+        if (a2.getAttribute('data-mode') !== 'out') {
+          a2.setAttribute('data-mode', 'out');
+          a2.setAttribute('href', HUB_HOME_URL);
+          a2.textContent = '도매관';
+          a2.setAttribute('aria-label', '도매·주문제작 전용관');
+        }
+      }
+    } catch (e) {}
+  }
+
+  function ensurePcBizLogin() {
+    if (IS_MO) return;
+    try {
+      var right = document.getElementById('yh-pb-right');
+      if (!right) return;
+      var lo = document.querySelector('a[href*="/exec/front/Member/logout"], a[href*="/member/logout"]');
+      var a = right.querySelector('a.yhwh-pc-biz');
+      if (!lo) {
+        if (!a) {
+          a = document.createElement('a');
+          a.className = 'yhwh-pc-biz';
+          var join = right.querySelector('a[href*="/member/join.html"]');
+          if (join && join.parentNode === right) right.insertBefore(a, join.nextSibling);
+          else right.appendChild(a);
+        }
+        if (a.getAttribute('data-mode') !== 'in') {
+          a.setAttribute('data-mode', 'in');
+          a.setAttribute('href', HUB_LOGIN_URL2);
+          a.textContent = '사업자 로그인';
+          a.setAttribute('aria-label', '사업자 회원 로그인');
+        }
+        if (right.className.indexOf('yh-has-biz') < 0) right.className += ' yh-has-biz';
+      } else {
+        if (a && a.parentNode) a.parentNode.removeChild(a);
       }
     } catch (e) {}
   }
@@ -193,6 +267,8 @@
     ensureResultNotice();
     strengthenWholesale();
     ensureHubAuth();
+    ensureDrawerBizLogin();
+    ensurePcBizLogin();
   }
 
   tick();

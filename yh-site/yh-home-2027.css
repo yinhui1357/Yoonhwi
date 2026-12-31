@@ -250,3 +250,55 @@ html.yh-w-pc #yhwh .yh-hr .yhwh-authbtn{height:42px!important;padding:0 16px!imp
 @media (max-width:420px){
   #yhwh .yh-hr .yhwh-authbtn{padding:0 10px!important;font-size:12px!important;}
 }
+
+/* ---------- F. 모바일 ≡ 드로어: [로그인][회원가입] 오른쪽 [사업자 로그인] 알약 ---------- */
+#aside > p.xans-layout-statelogoff.member > a.yhwh-drawer-biz,
+#aside > p.xans-layout-statelogon.member > a.yhwh-drawer-biz{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  order:5!important;
+  height:34px!important;
+  padding:0 12px!important;
+  margin:0!important;
+  border-radius:999px!important;
+  border:1px solid #e8ca94!important;
+  background:linear-gradient(180deg,#f3dfbd 0%,#e8ca94 100%)!important;
+  color:#341216!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-0.3px!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+  box-shadow:0 2px 8px rgba(0,0,0,0.22)!important;
+}
+#aside > p.xans-layout-statelogoff.member{gap:6px!important;flex-wrap:nowrap!important;}
+#aside > p.xans-layout-statelogoff.member > a.btnLogin,
+#aside > p.xans-layout-statelogoff.member > a.btnJoin{padding:0 15px!important;}
+
+/* ---------- G. PC 헤더: 로그인·회원가입 옆 [사업자 로그인] ---------- */
+#yh-pb-right a.yhwh-pc-biz{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:24px!important;
+  padding:0 9px!important;
+  margin:0!important;
+  border-radius:999px!important;
+  border:1px solid #c9a86a!important;
+  background:#f6ead3!important;
+  color:#4b1620!important;
+  font-size:11.5px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-0.2px!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+#yh-pb-right.yh-has-biz{gap:5px!important;}
+html.yh-w-pc.yhwh-haspill #yh-pb-right.yh-has-biz{gap:5px!important;margin-left:6px!important;}
+#yh-pb-right.yh-has-biz a.yhwh-pc-biz{padding:0 7px!important;font-size:11px!important;}
