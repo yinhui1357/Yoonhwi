@@ -108,3 +108,14 @@ html.yh-member-page #contents #joinForm input[name="company_type"]{
 
 /* 6) 도매·주문제작 전용관 : 영상 아래 '주문 조건' 흰 박스(.yh-terms) 제거 (2027-01-01 지시) */
 #yhwh .yh-terms{display:none!important;}
+
+/* 7) 모바일 고정 하단 탭바: 회원 화면 · 아이폰 키보드 열림(yh-kb-open) 상태에서 완전 숨김 (2027-01-01 지시) */
+html.yh-member-page.yh-member-page.yh-member-page #yh-tabbar,
+html.yh-kb-open.yh-kb-open.yh-kb-open #yh-tabbar{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  transform:translate3d(0,200%,0)!important;
+}
+html.yh-member-page.yh-has-tabbar body{padding-bottom:0!important;}
