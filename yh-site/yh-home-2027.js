@@ -1,7 +1,7 @@
 /* ===== YH 2027-01-01 : +3,000P 말풍선 · 드로어 B2B 바 이동/반짝임 · 도매 승인 안내 ===== */
 (function () {
-  if (window.__yhHome2027v3) return;
-  window.__yhHome2027v3 = true;
+  if (window.__yhHome2027v4) return;
+  window.__yhHome2027v4 = true;
   var IS_MO = /^m\./.test(location.hostname);
   var PATH = location.pathname || '';
 
@@ -273,6 +273,30 @@
     } catch (e) {}
   }
 
+  /* ---------- 8. PC 헤더 도매·주문제작 B2B 필 반짝임(글로우 span + 별 4개) ---------- */
+  function ensurePcPillSparkle() {
+    if (IS_MO) return;
+    try {
+      var pill = document.querySelector('#yh-pb-cats li.yhwh-navli a.yhwh-navpill');
+      if (!pill) return;
+      if (!pill.querySelector('.yhwh-pc-glow')) {
+        var g = document.createElement('span');
+        g.className = 'yhwh-pc-glow';
+        g.setAttribute('aria-hidden', 'true');
+        pill.insertBefore(g, pill.firstChild);
+      }
+      if (!pill.querySelector('.yhwh-b2b-star')) {
+        for (var i = 1; i <= 4; i++) {
+          var s = document.createElement('i');
+          s.className = 'yhwh-b2b-star p' + i;
+          s.setAttribute('aria-hidden', 'true');
+          pill.appendChild(s);
+        }
+      }
+      if (pill.className.indexOf('yhwh-pc-spark') < 0) pill.className += ' yhwh-pc-spark';
+    } catch (e) {}
+  }
+
   function tick() {
     ensureBadge();
     ensureDrawer();
@@ -282,6 +306,7 @@
     ensureHubAuth();
     ensureDrawerBizLogin();
     ensurePcBizLogin();
+    ensurePcPillSparkle();
   }
 
   tick();
