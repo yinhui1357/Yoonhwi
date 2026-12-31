@@ -209,3 +209,44 @@ html.yh-w-pc #yh-pb-right .yh-join-p-badge{font-size:11px !important;padding:4px
   box-sizing:border-box;
 }
 #yh-biz-result-notice strong{display:block;color:#7a2531;font-size:13px;font-weight:800;margin-bottom:3px;}
+
+/* ---------- E. 도매관(board_no=5) 헤더 로그인/로그아웃 버튼 + 히어로 로그인 링크 ---------- */
+#yhwh .yh-hr .yhwh-authbtn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:32px!important;
+  padding:0 12px!important;
+  border-radius:999px!important;
+  border:1px solid #d3b176!important;
+  background:rgba(255,255,255,0.08)!important;
+  color:#f3dfbd!important;
+  font-size:12.5px!important;
+  font-weight:800!important;
+  letter-spacing:-0.2px!important;
+  line-height:1!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+#yhwh .yh-hr .yhwh-authbtn:hover{background:#f0d59f!important;color:#3d0f18!important;}
+html.yh-w-pc #yhwh .yh-hr .yhwh-authbtn{height:42px!important;padding:0 16px!important;font-size:13.5px!important;}
+#yhwh .yhwh-hero-login{
+  margin:12px 0 0!important;
+  padding:0!important;
+  font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif!important;
+  font-size:12.5px!important;
+  line-height:1.5!important;
+  color:#f3e3c8!important;
+  letter-spacing:-0.1px;
+}
+#yhwh .yhwh-hero-login span{opacity:0.86;}
+#yhwh .yhwh-hero-login a{
+  color:#f0d59f!important;
+  font-weight:800!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px;
+}
+@media (max-width:420px){
+  #yhwh .yh-hr .yhwh-authbtn{padding:0 10px!important;font-size:12px!important;}
+}

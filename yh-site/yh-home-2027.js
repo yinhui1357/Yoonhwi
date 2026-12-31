@@ -139,12 +139,60 @@
     } catch (e) {}
   }
 
+  /* ---------- 6. 도매관(board_no=5) 헤더: '사업자 로그인'/'로그아웃' 버튼 + 히어로 '이미 가입·승인되셨나요? 로그인 →' ---------- */
+  var HUB_LOGIN_URL = '/member/login.html?returnUrl=%2Fboard%2Ffree%2Flist.html%3Fboard_no%3D5';
+  function ensureHubAuth() {
+    try {
+      var hr = document.querySelector('#yhwh .yh-head-in .yh-hr');
+      if (!hr) return;
+      var join = hr.querySelector('a.yh-join');
+      if (!join) return;
+      var lo = document.querySelector('a[href*="/exec/front/Member/logout"], a[href*="/member/logout"]');
+      var btn = hr.querySelector('.yhwh-authbtn');
+      if (!btn) {
+        btn = document.createElement('a');
+        btn.className = 'yhwh-authbtn';
+        hr.insertBefore(btn, join);
+      }
+      var mode = lo ? 'out' : 'in';
+      if (btn.getAttribute('data-mode') !== mode) {
+        btn.setAttribute('data-mode', mode);
+        if (lo) {
+          btn.setAttribute('href', lo.getAttribute('href') || '/exec/front/Member/logout/');
+          btn.textContent = '로그아웃';
+          btn.setAttribute('aria-label', '로그아웃');
+        } else {
+          btn.setAttribute('href', HUB_LOGIN_URL);
+          btn.textContent = IS_MO ? '로그인' : '사업자 로그인';
+          btn.setAttribute('aria-label', '사업자 회원 로그인');
+        }
+      }
+      var gold = document.querySelector('#yhwh .yh-bt-gold');
+      if (gold) {
+        var row = gold.parentElement;
+        var line = document.querySelector('#yhwh .yhwh-hero-login');
+        if (!lo) {
+          if (!line) {
+            line = document.createElement('p');
+            line.className = 'yhwh-hero-login';
+            line.innerHTML = '<span>이미 가입·승인되셨나요?</span> <a href="' + HUB_LOGIN_URL + '">로그인 →</a>';
+            row.parentNode.insertBefore(line, row.nextSibling);
+          }
+          line.style.display = '';
+        } else if (line) {
+          line.style.display = 'none';
+        }
+      }
+    } catch (e) {}
+  }
+
   function tick() {
     ensureBadge();
     ensureDrawer();
     ensureBizNotice();
     ensureResultNotice();
     strengthenWholesale();
+    ensureHubAuth();
   }
 
   tick();
