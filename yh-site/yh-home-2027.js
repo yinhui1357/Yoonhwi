@@ -1,0 +1,157 @@
+/* ===== YH 2027-01-01 : +3,000P 말풍선 · 드로어 B2B 바 이동/반짝임 · 도매 승인 안내 ===== */
+(function () {
+  if (window.__yhHome2027) return;
+  window.__yhHome2027 = true;
+  var IS_MO = /^m\./.test(location.hostname);
+  var PATH = location.pathname || '';
+
+  /* ---------- 1. +3,000P 말풍선 (로그인 전 '회원가입' 버튼 위에만) ---------- */
+  function ensureBadge() {
+    try {
+      var a = null;
+      if (IS_MO) {
+        a = document.querySelector('#header nav.xans-layout-mobilenavigation li.xans-layout-statelogoff a[href*="/member/agreement.html"]')
+         || document.querySelector('#header nav.xans-layout-mobilenavigation li.xans-layout-statelogoff a[href*="/member/join.html"]');
+      } else {
+        a = document.querySelector('#yh-pb-right a[href*="/member/join.html"]');
+      }
+      if (!a) return false;
+      if (a.querySelector('.yh-join-p-badge')) return true;
+      if (a.className.indexOf('yh-join-p-host') < 0) a.className += ' yh-join-p-host';
+      var b = document.createElement('span');
+      b.className = 'yh-join-p-badge';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = '+3,000P';
+      a.appendChild(b);
+      if (IS_MO) {
+        var nav = a.closest ? a.closest('nav.xans-layout-mobilenavigation') : null;
+        if (nav && nav.className.indexOf('yh-has-pbadge') < 0) nav.className += ' yh-has-pbadge';
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 2. 모바일 ≡ 드로어: 도매·주문제작 B2B 바를 '로그인·회원가입' 줄 바로 아래로 + 별 6개 ---------- */
+  function ensureDrawer() {
+    if (!IS_MO) return;
+    try {
+      var aside = document.getElementById('aside');
+      if (!aside) return;
+      var b2b = aside.querySelector('a.yhwh-dr-b2b');
+      if (!b2b) return;
+      if (!b2b.querySelector('.yhwh-b2b-star')) {
+        for (var i = 1; i <= 6; i++) {
+          var s = document.createElement('i');
+          s.className = 'yhwh-b2b-star s' + i;
+          s.setAttribute('aria-hidden', 'true');
+          b2b.appendChild(s);
+        }
+      }
+      var kids = aside.children, row = null;
+      for (var k = 0; k < kids.length; k++) {
+        var c = kids[k];
+        if (c.tagName === 'P' && /xans-layout-statelog/.test(c.className || '')) { row = c; break; }
+      }
+      if (row && b2b.previousElementSibling !== row) {
+        row.parentNode.insertBefore(b2b, row.nextSibling);
+      }
+      if (b2b.className.indexOf('yhwh-b2b-moved') < 0) b2b.className += ' yhwh-b2b-moved';
+    } catch (e) {}
+  }
+
+  /* ---------- 3. 회원가입 페이지: 사업자 회원 선택 시 '관리자 승인 후 오픈' 안내 ---------- */
+  var joinSync = null;
+  function ensureBizNotice() {
+    try {
+      if (PATH !== '/member/join.html') return;
+      var form = document.getElementById('joinForm');
+      if (!form) return;
+      var cw = document.getElementById('companyWrap');
+      if (!cw) return;
+      var box = document.getElementById('yh-biz-approval-notice');
+      if (!box) {
+        var table = cw.closest ? cw.closest('table') : null;
+        if (!table) return;
+        var wrap = table.closest ? (table.closest('.ec-base-table') || table) : table;
+        box = document.createElement('div');
+        box.id = 'yh-biz-approval-notice';
+        box.className = 'yh-biz-approval-notice';
+        box.innerHTML = '<strong class="yh-ban-t">도매·주문제작 전용관 이용 안내</strong>'
+          + '<span class="yh-ban-b">사업자 회원가입 직후에는 도매관이 바로 열리지 않습니다. 가입 후 사업자등록증과 가입 아이디를 카카오톡 @윤휘백 또는 032-710-6286으로 보내 주시면, 관리자 확인·승인 후 신상 카탈로그·견적·소싱 문의 게시판이 열립니다.</span>';
+        wrap.parentNode.insertBefore(box, wrap.nextSibling);
+      }
+      if (!joinSync) {
+        joinSync = function () {
+          var b = document.getElementById('yh-biz-approval-notice');
+          if (!b) return;
+          var sel = form.querySelector('input[name="member_type"]:checked');
+          var on = !!sel && sel.value === 'c';
+          b.style.display = on ? '' : 'none';
+          if (on) { try { sessionStorage.setItem('yh_biz_join', '1'); } catch (e) {} }
+        };
+        form.addEventListener('change', function (e) {
+          if (e.target && e.target.name === 'member_type') joinSync();
+        });
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.closest && t.closest('label[for=member_type0],label[for=member_type1],#member_type0,#member_type1')) setTimeout(joinSync, 60);
+        }, true);
+        window.setInterval(joinSync, 300);
+      }
+      joinSync();
+    } catch (e) {}
+  }
+
+  /* ---------- 4. 가입 완료 페이지: 사업자 가입 직후에만 작은 도매 승인 안내 ---------- */
+  function ensureResultNotice() {
+    try {
+      if (PATH !== '/member/join_result.html') return;
+      var flag = false;
+      try { flag = sessionStorage.getItem('yh_biz_join') === '1'; } catch (e) {}
+      if (!flag) return;
+      if (document.getElementById('yh-biz-result-notice')) return;
+      var host = document.getElementById('contents');
+      if (!host) return;
+      var box = document.createElement('div');
+      box.id = 'yh-biz-result-notice';
+      box.className = 'yh-biz-result-notice';
+      box.innerHTML = '<strong>도매·주문제작 전용관 안내</strong> 사업자 회원은 사업자등록증과 가입 아이디를 카카오톡 @윤휘백 또는 032-710-6286으로 보내 주시면, 관리자 확인·승인 후 도매관(신상 카탈로그·견적·소싱 문의)이 열립니다.';
+      host.insertBefore(box, host.firstChild);
+      try { sessionStorage.removeItem('yh_biz_join'); } catch (e) {}
+    } catch (e) {}
+  }
+
+  /* ---------- 5. 도매관 게이트·허브 안내 문구 보강 (승인 후 열림 명확화) ---------- */
+  function strengthenWholesale() {
+    try {
+      var gnote = document.querySelector('#yhwh-gate .yhwh-gate-note');
+      if (gnote && gnote.textContent.indexOf('바로 열리지') < 0) {
+        gnote.textContent = '※ 사업자 회원가입 직후에는 바로 열리지 않으며, 사업자등록증 확인 · 관리자 승인 후 열립니다. (카톡 @윤휘백 · 032-710-6286)';
+      }
+      var p3 = document.querySelector('#yhwh .yh-mem-p3');
+      if (p3 && p3.textContent.indexOf('바로 열리지') < 0) {
+        p3.textContent = '※ 사업자 회원가입 직후 바로 열리지 않음 · 사업자등록증 확인 후 관리자 승인 (카톡 @윤휘백 · 032-710-6286)';
+      }
+      var m2t = document.querySelector('#yhwh .yh-m2t');
+      if (m2t && m2t.textContent.indexOf('바로') < 0) {
+        m2t.textContent = '공지·공장 소식만 공개 · 사업자 회원가입 후 사업자등록증 확인 · 관리자 승인 시 전체 열람 (카톡 @윤휘백 · 032-710-6286)';
+      }
+    } catch (e) {}
+  }
+
+  function tick() {
+    ensureBadge();
+    ensureDrawer();
+    ensureBizNotice();
+    ensureResultNotice();
+    strengthenWholesale();
+  }
+
+  tick();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  window.addEventListener('load', tick);
+  var n = 0, iv = window.setInterval(function () { tick(); if (++n > 60) window.clearInterval(iv); }, 300);
+  if (window.MutationObserver && document.documentElement) {
+    try { new MutationObserver(function () { tick(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  }
+})();
