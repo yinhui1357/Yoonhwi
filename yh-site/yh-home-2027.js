@@ -193,6 +193,14 @@
   /* ---------- 7. 모바일 ≡ 드로어 [로그인][회원가입] 오른쪽 [사업자 로그인] + PC 헤더 [사업자 로그인] ---------- */
   var HUB_LOGIN_URL2 = '/member/login.html?returnUrl=%2Fboard%2Ffree%2Flist.html%3Fboard_no%3D5';
   var HUB_HOME_URL = '/board/free/list.html?board_no=5';
+
+  function styleDrawerBiz(a) {
+    if (!a || a.getAttribute('data-yh-styled') === '1') return;
+    a.setAttribute('data-yh-styled', '1');
+    var st = [['display','inline-flex'],['align-items','center'],['justify-content','center'],['flex','0 0 auto'],['order','5'],['height','34px'],['padding','0 12px'],['margin','0'],['border-radius','999px'],['border','1px solid #e8ca94'],['background','linear-gradient(180deg,#f3dfbd 0%,#e8ca94 100%)'],['color','#341216'],['font-size','12px'],['font-weight','800'],['line-height','1'],['letter-spacing','-0.3px'],['text-decoration','none'],['white-space','nowrap'],['box-sizing','border-box'],['box-shadow','0 2px 8px rgba(0,0,0,0.22)']];
+    for (var i = 0; i < st.length; i++) { try { a.style.setProperty(st[i][0], st[i][1], 'important'); } catch (e) {} }
+  }
+
   function ensureDrawerBizLogin() {
     if (!IS_MO) return;
     try {
@@ -206,6 +214,7 @@
       if (row) {
         var a = row.querySelector('a.yhwh-drawer-biz');
         if (!a) { a = document.createElement('a'); a.className = 'yhwh-drawer-biz'; row.insertBefore(a, row.firstChild); }
+        styleDrawerBiz(a);
         if (a.getAttribute('data-mode') !== 'in') {
           a.setAttribute('data-mode', 'in');
           a.setAttribute('href', HUB_LOGIN_URL2);
@@ -222,6 +231,7 @@
       if (row2) {
         var a2 = row2.querySelector('a.yhwh-drawer-biz');
         if (!a2) { a2 = document.createElement('a'); a2.className = 'yhwh-drawer-biz'; row2.appendChild(a2); }
+        styleDrawerBiz(a2);
         if (a2.getAttribute('data-mode') !== 'out') {
           a2.setAttribute('data-mode', 'out');
           a2.setAttribute('href', HUB_HOME_URL);
