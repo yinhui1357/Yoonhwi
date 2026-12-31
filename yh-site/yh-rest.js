@@ -498,7 +498,7 @@
     }
     if (!document.getElementById('yh-craft')) {
       var craft = document.createElement('section'); craft.id = 'yh-craft'; craft.className = 'yh-craft';
-      craft.innerHTML = '<div class="yh-craft-in"><p class="yh-craft-eyebrow">CRAFT &amp; LEATHER</p><h3 class="yh-craft-title">합피가 아닌 진짜 천연 소가죽</h3><p class="yh-craft-sub">지퍼 안쪽·단면까지 꼼꼼한 마감 · 거품 뺀 정직한 가격</p></div>';
+      craft.innerHTML = '<div class="yh-craft-in"><p class="yh-craft-eyebrow">YOONHWI · REAL COWHIDE</p><h3 class="yh-craft-title">매일 들기 좋은 진짜 소가죽 가방</h3><p class="yh-craft-sub">좋은 가죽, 부담 없는 가격으로 전해드립니다.</p><div class="yh-craft-tags"><span>100% 소가죽</span><span>데일리 디자인</span><span>합리적 가격</span><span>빠른 출고</span></div></div>';
       all.parentNode.insertBefore(craft, all);
     }
     var t = document.getElementById('yh-allbags-title');
