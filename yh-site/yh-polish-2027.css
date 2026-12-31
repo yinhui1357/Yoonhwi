@@ -1,0 +1,119 @@
+/* ==========================================================================
+   YOONHWI POLISH 2027-01-01  (yh-polish-2027.css)
+   - PC header <=1420 : 1280px B2B pill / right util no overlap, no clipping
+   - /order/ : hide right MENU tab (PC) · hide tabbar/snow/float/bottom-band (MO)
+              · gothic inputs everywhere · MO 16px / 42px · MO email full width
+              · guest '구매조건 확인 및 결제진행 동의' alignment
+   - MO home : icon_set (BGM/톡톡/카톡) no longer covers 가죽소품 quick icon
+   - MO search open : ticker sits behind search bar (no overlay)
+   - MO /myshop/ : hide right floating buttons
+   - Wholesale hub : auth buttons burgundy on cream/gold · biz membership card state
+   - Login page : Facebook fallback hidden (if ever rendered again)
+   ========================================================================== */
+
+/* ---------- 1. PC header <= 1420px ---------- */
+@media (max-width: 1420px) {
+  html.yh-w-pc #yh-pb-bar { padding-left: 24px !important; padding-right: 24px !important; }
+  html.yh-w-pc #yh-pb-btn { margin-right: 8px !important; }
+  html.yh-w-pc.yhwh-haspill #yh-pb-cats li + li::before { margin: 0 3px !important; }
+  html.yh-w-pc.yhwh-haspill #yh-pb-cats li a { font-size: 13px !important; letter-spacing: -0.5px !important; padding: 8px 1px !important; }
+  html.yh-w-pc #yh-pb-cats li a.yh-pb-dot::after { width: 5px !important; height: 5px !important; margin-left: 3px !important; margin-bottom: 11px !important; }
+  html.yh-w-pc #yh-pb-cats li.yhwh-navli a.yhwh-navpill { margin-left: 5px !important; padding: 0 7px 0 8px !important; font-size: 11.5px !important; gap: 4px !important; height: 31px !important; }
+  html.yh-w-pc #yh-pb-cats li.yhwh-navli a.yhwh-navpill em { font-size: 8.5px !important; padding: 2px 3px !important; }
+  html.yh-w-pc.yhwh-haspill #yh-pb-right { gap: 8px !important; margin-left: 6px !important; }
+  html.yh-w-pc #yh-pb-right a { font-size: 12.5px !important; gap: 4px !important; }
+  html.yh-w-pc #yh-pb-right a.yhwh-pc-biz { font-size: 10.5px !important; padding: 0 5px !important; }
+  html.yh-w-pc #yh-pb-cart-cnt { min-width: 18px !important; height: 18px !important; padding: 0 5px !important; font-size: 10.5px !important; }
+  html.yh-w-pc #yh-pb-right .yh-join-p-badge { font-size: 10px !important; padding: 3px 7px 4px !important; }
+}
+
+/* ---------- 2. order page (html.yh-order-page) ---------- */
+html.yh-order-page #right_menu { display: none !important; }
+html.yh-order-page.yh-w-mo #yh-tabbar,
+html.yh-order-page.yh-w-mo #yh-bottom-band,
+html.yh-order-page.yh-w-mo #yh-snow-v2-canvas,
+html.yh-order-page.yh-w-mo #yh-snow-canvas,
+html.yh-order-page.yh-w-mo #yh-weather-fx-canvas,
+html.yh-order-page.yh-w-mo .icon_set,
+html.yh-order-page.yh-w-mo #yh-bgm-toggle,
+html.yh-order-page.yh-w-mo #yh-bgm-li,
+html.yh-order-page.yh-w-mo #yh-live-clock { display: none !important; }
+
+html.yh-order-page input,
+html.yh-order-page select,
+html.yh-order-page textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif !important;
+  letter-spacing: -0.1px !important;
+}
+html.yh-order-page.yh-w-mo input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]),
+html.yh-order-page.yh-w-mo select,
+html.yh-order-page.yh-w-mo textarea {
+  font-size: 16px !important;
+  min-height: 42px !important;
+}
+html.yh-order-page.yh-w-mo input[type="checkbox"],
+html.yh-order-page.yh-w-mo input[type="radio"] {
+  font-size: 16px !important;
+}
+
+/* MO order form : email field full width (oemail1 was 42% = 112px) */
+html.yh-order-page.yh-w-mo .ec-base-mail { display: block !important; width: 100% !important; }
+html.yh-order-page.yh-w-mo .ec-base-mail .mailId,
+html.yh-order-page.yh-w-mo #oemail1 { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+html.yh-order-page.yh-w-mo #oemail2.mailId { width: 100% !important; }
+
+/* guest order form : '구매조건 확인 및 결제진행 동의' (div.checkNone) left alignment */
+html.yh-order-page #mCafe24Order .checkNone { margin: 0 14px !important; }
+html.yh-order-page #mCafe24Order .checkNone .agree { display: flex; align-items: center; justify-content: space-between; }
+html.yh-order-page #mCafe24Order .checkNone .check { position: relative; display: block; flex: 1 1 auto; padding: 12px 0 12px 31px !important; }
+html.yh-order-page #mCafe24Order .checkNone .check label { margin: 0 !important; }
+
+/* ---------- 3. mobile home : floating icon stack clears 가죽소품 quick icon ---------- */
+html.yh-w-mo.yh-home-page #container .icon_set,
+html.yh-w-mo.yh-home-page .icon_set {
+  bottom: calc(var(--yh-tbb-h, 81px) + var(--yh-tbb-fix, 0px) + 2px) !important;
+  right: 6px !important;
+  -webkit-transform: scale(.82);
+  transform: scale(.82);
+  -webkit-transform-origin: 100% 100%;
+  transform-origin: 100% 100%;
+}
+
+/* ---------- 4. mobile : top ticker must never sit above the opened search bar ---------- */
+html.yh-w-mo #header #searchBarForm { position: relative !important; z-index: 6 !important; }
+html.yh-w-mo #header #searchBarForm .searchForm { position: relative !important; z-index: 6 !important; }
+html.yh-w-mo #header #yh-ticker { z-index: 2 !important; }
+
+/* ---------- 5. mobile /myshop/ : hide right floating buttons over '미가용 적립내역 >' ---------- */
+html.yh-w-mo.yh-myshop-page .icon_set { display: none !important; }
+
+/* ---------- 6. wholesale hub ---------- */
+/* header 로그인 / 사업자 로그인 / 로그아웃 : dark burgundy text on cream-gold pill */
+#yhwh .yh-hr .yhwh-authbtn {
+  background: linear-gradient(180deg, #fbf3e3 0%, #efd9ab 100%) !important;
+  color: #4b1620 !important;
+  border: 1px solid #d3b176 !important;
+  box-shadow: 0 2px 8px rgba(40, 10, 15, 0.22) !important;
+  text-shadow: none !important;
+}
+#yhwh .yh-hr .yhwh-authbtn:hover,
+#yhwh .yh-hr .yhwh-authbtn:focus-visible {
+  background: #f6e4c2 !important;
+  color: #3a0f18 !important;
+}
+/* membership card : locked / unlocked state */
+#yhwh .yh-mem-r1 b,
+#yhwh .yh-mem2 b { display: inline-flex; align-items: center; gap: 5px; }
+#yhwh .yh-mem-ico { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex: 0 0 15px; color: #e9cf9e; }
+#yhwh .yh-mem-ico svg { width: 100%; height: 100%; display: block; }
+#yhwh .yh-mem2 .yh-mem-ico { width: 14px; height: 14px; flex: 0 0 14px; color: #7a4a1f; }
+#yhwh .yh-mem.yh-pol-biz { border-color: rgba(240, 213, 159, .78) !important; background: rgba(240, 213, 159, .10) !important; }
+#yhwh .yh-mem.yh-pol-biz .yh-tag { background: #f0d59f !important; color: #4b1620 !important; }
+#yhwh .yh-mem2.yh-pol-biz { border-color: #d9b678 !important; background: #f7e9cc !important; }
+#yhwh .yh-mem2.yh-pol-biz .yh-tag { background: #561a24 !important; color: #f3dfbd !important; }
+#yhwh .yh-chip .yh-cl.yh-pol-open { color: #2e7d32 !important; font-weight: 800; }
+
+/* ---------- 7. login page : Facebook fallback hidden ---------- */
+html.yh-member-page a[onclick*="snsLogin('facebook'"],
+html.yh-member-page a[onclick*="snsLogin(&quot;facebook&quot;"],
+html.yh-member-page a[href*="facebook"][onclick*="snsLogin"] { display: none !important; }
