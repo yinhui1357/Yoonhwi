@@ -1,7 +1,7 @@
 /* ===== YH 2027-01-01 : +3,000P 말풍선 · 드로어 B2B 바 이동/반짝임 · 도매 승인 안내 ===== */
 (function () {
-  if (window.__yhHome2027) return;
-  window.__yhHome2027 = true;
+  if (window.__yhHome2027v2) return;
+  window.__yhHome2027v2 = true;
   var IS_MO = /^m\./.test(location.hostname);
   var PATH = location.pathname || '';
 
