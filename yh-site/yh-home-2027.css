@@ -1,7 +1,7 @@
 /* ===== YH 2027-01-01 : 회원가입 +3,000P 말풍선 · 모바일 드로어 B2B 반짝임 ===== */
 
 /* ---------- A. +3,000P 말풍선 (로그인 전 '회원가입' 버튼 위에만) ---------- */
-a.yh-join-p-host{position:relative!important;}
+a.yh-join-p-host{position:relative!important;overflow:visible!important;}
 .yh-join-p-badge{
   position:absolute;
   left:50%;
@@ -44,9 +44,11 @@ a.yh-join-p-host{position:relative!important;}
   50%{transform:translate(-50%, -3px);}
 }
 /* 모바일 캡슐바: 말풍선이 들어갈 위 여백을 살짝 확보 (에스프레소 띠와 겹치지 않게) */
-html.yh-w-mo #header nav.xans-layout-mobilenavigation.yh-has-pbadge{padding-top:18px !important;}
+html.yh-w-mo #header nav.xans-layout-mobilenavigation.yh-has-pbadge{padding-top:22px !important;}
+html.yh-w-mo #header nav.xans-layout-mobilenavigation.yh-has-pbadge ul.grid5{overflow:visible !important;}
+html.yh-w-mo #header nav.xans-layout-mobilenavigation li.xans-layout-statelogoff{overflow:visible!important;}
 html.yh-w-mo #header nav.xans-layout-mobilenavigation.yh-has-pbadge ul.grid5 > li.xans-layout-statelogoff{padding-top:0 !important;}
-html.yh-w-mo nav.xans-layout-mobilenavigation .yh-join-p-badge{font-size:11px !important;padding:3px 8px 4px;bottom:calc(100% + 5px);}
+html.yh-w-mo nav.xans-layout-mobilenavigation .yh-join-p-badge{font-size:11px !important;padding:3px 8px 4px;bottom:calc(100% + 2px);}
 /* PC 헤더 우측 유틸(회원가입) 위 */
 html.yh-w-pc #yh-pb-right .yh-join-p-badge{font-size:11px !important;padding:4px 9px 5px;bottom:calc(100% + 7px);}
 
