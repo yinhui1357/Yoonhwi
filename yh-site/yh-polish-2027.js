@@ -139,6 +139,11 @@
   function fixHubCopy() {
     var w = document.getElementById('yhwh');
     if (!w) return;
+    /* hero headline swap: remove '중간 마진 없는' */
+    var h1 = w.querySelector('.yh-hero-l h1');
+    if (h1 && h1.textContent.indexOf('중간 마진 없는') >= 0) {
+      h1.innerHTML = '윤휘가방 중국 직영 공장 ·<br>원하시는 모든 상품 찾아 드립니다';
+    }
     /* sidebar / infobox leftover '승인 후' copy */
     var spans = w.querySelectorAll('.yh-infobox span');
     for (var i = 0; i < spans.length; i++) {

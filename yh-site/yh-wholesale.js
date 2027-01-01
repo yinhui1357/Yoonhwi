@@ -125,7 +125,7 @@
     return '<section class="yh-hero">'
       + '<div class="yh-hero-l">'
       + '<div class="yh-hero-ey">YOONHWI WHOLESALE · 직영 공장</div>'
-      + '<h1>윤휘가방 중국 직영 공장 ·<br>중간 마진 없는 주문제작</h1>'
+      + '<h1>윤휘가방 중국 직영 공장 ·<br>원하시는 모든 상품 찾아 드립니다</h1>'
       + '<p class="yh-hero-p">남·여 가죽가방 · 지갑 · 동전지갑 · 키지갑 · 여권지갑 등 가죽 전 품목 직영 생산</p>'
       + '<p class="yh-hero-s">소량(컬러당 50개) 주문제작 OEM/ODM 가능</p>'
       + '<div class="yh-hero-btns">'
