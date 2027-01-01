@@ -327,11 +327,42 @@
     }
   }
 
+
+  /* ---------- 11. PC left drawer (#left_menu): sparkling B2B bar above CATEGORY ---------- */
+  function ensurePcDrawerB2B() {
+    if (!isPc()) return;
+    var lm = document.getElementById('left_menu');
+    if (!lm) return;
+    var white = lm.querySelector('.white') || lm;
+    if (document.getElementById('yh-pc-dr-b2b')) return;
+    var catH = null;
+    var h2s = white.querySelectorAll('h2');
+    for (var i = 0; i < h2s.length; i++) {
+      if ((h2s[i].textContent || '').indexOf('CATEGORY') >= 0) { catH = h2s[i]; break; }
+    }
+    var a = document.createElement('a');
+    a.id = 'yh-pc-dr-b2b';
+    a.className = 'yh-pc-dr-b2b';
+    a.href = '/board/free/list.html?board_no=5';
+    a.innerHTML =
+      '<span class="yh-drb-left"><span class="yh-drb-txt">도매·주문제작</span><span class="yh-drb-tag">B2B</span></span>' +
+      '<span class="yh-drb-go">사업자 회원 신청 &rarr;</span>' +
+      '<i class="yhwh-b2b-star s1" aria-hidden="true"></i>' +
+      '<i class="yhwh-b2b-star s2" aria-hidden="true"></i>' +
+      '<i class="yhwh-b2b-star s3" aria-hidden="true"></i>' +
+      '<i class="yhwh-b2b-star s4" aria-hidden="true"></i>' +
+      '<i class="yhwh-b2b-star s5" aria-hidden="true"></i>' +
+      '<i class="yhwh-b2b-star s6" aria-hidden="true"></i>';
+    if (catH && catH.parentNode) catH.parentNode.insertBefore(a, catH);
+    else white.insertBefore(a, white.firstChild);
+  }
+
   /* ---------- tick ---------- */
   function tick() {
     try { fixJoinResult(); } catch (e) {}
     try { buildCollectionNav(); } catch (e) {}
     try { movePcBizNextToB2B(); } catch (e) {}
+    try { ensurePcDrawerB2B(); } catch (e) {}
     try {
       var w = document.getElementById('yhwh');
       if (w) {
