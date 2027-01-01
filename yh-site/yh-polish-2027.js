@@ -914,3 +914,114 @@
   else fixPhoneStrip();
   window.addEventListener('load', fixPhoneStrip);
 })();
+
+/* ---------- 12. 2027-01-02 태블릿(768~1023px)·아이폰 데스크탑 보기(980px) #yh-pc-wide 와이드 배너 활성화 ---------- */
+(function () {
+  if (/^m\./.test(location.hostname)) return;
+  if (!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
+  var IMG = 'https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@main/pc-wide/';
+  var ITEMS = [
+    { f: 'yh-pcw-1-ivory.jpg', href: '/product/detail.html?product_no=1338', alt: '윤휘가방 5230 에토프 — DAILY ELEGANCE' },
+    { f: 'yh-pcw-2-dark.jpg', href: '/product/detail.html?product_no=1338', alt: '윤휘가방 5230 블랙 — TIMELESS LEATHER' },
+    { f: 'yh-pcw-3-cognac.jpg', href: '/product/list.html?cate_no=24', alt: '윤휘가방 코냑 위빙 컬렉션 — AUTUMN IN MILAN' },
+    { f: 'yh-pcw-4-gallery.jpg', href: '/product/list.html?cate_no=24', alt: '윤휘가방 시그니처 4백 — SIGNATURE GALLERY' },
+    { f: 'yh-pcw-5-editorial.jpg', href: '/product/list.html?cate_no=24', alt: '윤휘가방 위빙 토트 컬렉션 — WOVEN ARCHIVE' }
+  ];
+  function ensureWide() {
+    if (document.getElementById('yh-pc-wide')) {
+      document.documentElement.classList.add('yh-pcw-wide-live');
+      return true;
+    }
+    var host = document.querySelector('[app4you-smart-banner="smart-banner-admin-PC00001"]');
+    if (!host || !host.parentNode) return false;
+    window.__yhPcWide = true;
+    window.__yhPcWideFast = true;
+    document.documentElement.classList.add('yh-pcw-on', 'yh-pcw-wide-live');
+    var wrap = document.createElement('div');
+    wrap.id = 'yh-pc-wide';
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', '윤휘가방 메인 화보 슬라이더');
+    var A = [], B = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i];
+      var a = document.createElement('a');
+      a.className = 'yh-pcw-slide' + (i === 0 ? ' on' : '');
+      a.href = it.href;
+      var im = document.createElement('img');
+      im.src = IMG + it.f;
+      im.alt = it.alt;
+      im.setAttribute('width', '1493');
+      im.setAttribute('height', '640');
+      if (i === 0) { im.loading = 'eager'; im.setAttribute('fetchpriority', 'high'); }
+      else { im.loading = 'lazy'; im.decoding = 'async'; }
+      a.appendChild(im);
+      wrap.appendChild(a);
+      A.push(a);
+    }
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'yh-pcw-arrow yh-pcw-prev';
+    prev.setAttribute('aria-label', '이전 슬라이드'); prev.innerHTML = '‹';
+    wrap.appendChild(prev);
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'yh-pcw-arrow yh-pcw-next';
+    next.setAttribute('aria-label', '다음 슬라이드'); next.innerHTML = '›';
+    wrap.appendChild(next);
+    var dots = document.createElement('div');
+    dots.className = 'yh-pcw-dots';
+    for (var k = 0; k < ITEMS.length; k++) {
+      (function (k) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'yh-pcw-dot' + (k === 0 ? ' on' : '');
+        b.setAttribute('aria-label', (k + 1) + '번째 슬라이드 보기');
+        if (k === 0) b.setAttribute('aria-current', 'true');
+        var dot = document.createElement('i');
+        if (k === 0) dot.className = 'on';
+        b.appendChild(dot);
+        b.addEventListener('click', function (ev) { ev.preventDefault(); show(k); restart(); });
+        dots.appendChild(b);
+        B.push(b);
+      })(k);
+    }
+    wrap.appendChild(dots);
+    host.parentNode.insertBefore(wrap, host.nextSibling);
+    var n = ITEMS.length, idx = 0, timer = null;
+    function show(k) {
+      idx = ((k % n) + n) % n;
+      for (var j = 0; j < n; j++) {
+        var on = (j === idx);
+        A[j].className = 'yh-pcw-slide' + (on ? ' on' : '');
+        B[j].className = 'yh-pcw-dot' + (on ? ' on' : '');
+        B[j].firstChild.className = on ? 'on' : '';
+        if (on) B[j].setAttribute('aria-current', 'true');
+        else B[j].removeAttribute('aria-current');
+      }
+    }
+    function restart() {
+      if (timer) { clearInterval(timer); timer = null; }
+      timer = setInterval(function () {
+        if (!document.body.contains(wrap)) { clearInterval(timer); timer = null; return; }
+        show(idx + 1);
+      }, 2800);
+    }
+    prev.addEventListener('click', function (e) { e.preventDefault(); show(idx - 1); restart(); });
+    next.addEventListener('click', function (e) { e.preventDefault(); show(idx + 1); restart(); });
+    var sx = 0, tk = false, sw = false;
+    wrap.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; tk = true; sx = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchmove', function (e) {
+      if (!tk || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - sx;
+      if (Math.abs(dx) > 55) {
+        tk = false; sw = true; show(idx + (dx < 0 ? 1 : -1)); restart();
+        setTimeout(function () { sw = false; }, 450);
+      }
+    }, { passive: true });
+    wrap.addEventListener('touchend', function () { tk = false; }, { passive: true });
+    wrap.addEventListener('click', function (e) { if (sw) { e.preventDefault(); e.stopPropagation(); sw = false; } }, true);
+    show(0); restart();
+    return true;
+  }
+  ensureWide();
+  var tries = 0, iv = setInterval(function () { if (ensureWide() || ++tries > 40) clearInterval(iv); }, 80);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureWide);
+  window.addEventListener('load', ensureWide);
+})();
