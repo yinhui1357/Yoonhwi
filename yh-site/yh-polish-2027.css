@@ -535,3 +535,99 @@ html.yh-winter.yh-wfx-nomotion #yh-snow-v2-canvas {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* ---------- 8. Fix Cafe24 .typeDesc float:left clipping title & price on MO/PC list & search (2027-01-02) ---------- */
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li .thumbnail,
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList > li .thumbnail {
+  float: none !important;
+  clear: both !important;
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li .description,
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList > li .description {
+  float: none !important;
+  clear: both !important;
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  text-align: left !important;
+}
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li .description .name,
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList > li .description .name {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 2.76em !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  text-align: left !important;
+}
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li .description .spec,
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList > li .description .spec {
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList > li .description .spec > li,
+html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList > li .description .spec > li {
+  float: none !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 767px) {
+  html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product:not(.xans-product-listrecommend) ul.prdList,
+  html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDesc ul.prdList,
+  html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product ul.prdList.grid2,
+  html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product ul.prdList.grid3,
+  html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product ul.prdList.grid4 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 12px !important;
+    padding: 0 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
