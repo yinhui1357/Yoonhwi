@@ -522,3 +522,16 @@ html.yh-w-pc body #yh-pb-right a.yh-pb-cart { color: #3a1912 !important; }
     padding: 0 10px !important;
   }
 }
+
+/* ==== 2027-01-01 hide legacy snow/weather canvases (replaced by single 3-layer #yh-wfx3d-canvas on home only) ==== */
+#yh-snow-v2-canvas,
+#yh-snow-canvas,
+#yh-weather-fx-canvas,
+html.yh-winter #yh-snow-v2-canvas,
+html.yh-winter.yh-wfx-on.yh-wfx-wind #yh-snow-v2-canvas,
+html.yh-winter.yh-wfx-nomotion #yh-snow-v2-canvas {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
