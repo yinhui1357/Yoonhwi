@@ -514,7 +514,8 @@ html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yhwh-b2b-star.s5 { right: 8%; bottom: -4
 html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yhwh-b2b-star.s6 { left: 46%; top: -7px; width: 9px !important; height: 9px !important; animation-duration: 1.05s; animation-delay: .9s; }
 
 /* ---------- 12. PC 1280 breathing room + crisp #3a1912 text on PC right 5 pills ---------- */
-html.yh-w-pc #yh-pb-right a { color: #3a1912 !important; }
+html.yh-w-pc body #yh-pb-right a,
+html.yh-w-pc body #yh-pb-right a.yh-pb-cart { color: #3a1912 !important; }
 @media (max-width: 1480px) {
   html.yh-w-pc #yh-pb-cats li.yhwh-navli a.yhwh-navpill,
   html.yh-w-pc #yh-pb-cats li.yhwh-bizli a.yhwh-biz-twin {

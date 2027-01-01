@@ -330,7 +330,7 @@
 
   /* ---------- 11. PC left drawer (#left_menu): sparkling B2B bar above CATEGORY ---------- */
   function ensurePcDrawerB2B() {
-    if (!isPc()) return;
+    if (/^m\./.test(location.hostname) || window.innerWidth < 768) return;
     var lm = document.getElementById('left_menu');
     if (!lm) return;
     var white = lm.querySelector('.white') || lm;
