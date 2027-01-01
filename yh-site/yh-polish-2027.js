@@ -34,7 +34,9 @@
   var probing = false;
 
   function isLoggedIn() {
-    return !!document.querySelector('a[href*="/exec/front/Member/logout"], a[href*="/member/logout"]');
+    if (document.querySelector('a[href*="/exec/front/Member/logout" i], a[href*="/member/logout" i]')) return true;
+    try { if (window.CAPP_ASYNC_METHODS && window.CAPP_ASYNC_METHODS.IS_LOGIN) return true; } catch (e) {}
+    return false;
   }
 
   function probeMembership() {
@@ -76,7 +78,7 @@
           setText(mem.querySelector('.yh-mem-p1'), '도매 신상 카탈로그 · 주문제작 견적 · 소싱 문의 전체 열람 가능');
           setText(mem.querySelector('.yh-mem-p2'), '사업자 회원 인증 완료 · 도매 단가 1:1 안내');
           var p3 = mem.querySelector('.yh-mem-p3');
-          if (p3) p3.textContent = '사업자등록증 확인 완료 · 사업자회원(도매)';
+          setText(p3, '사업자등록증 확인 완료 · 사업자회원(도매)');
         } else {
           setText(b, '일반회원');
           setText(tg, '일부 잠금');
@@ -105,7 +107,7 @@
       if (isBiz) {
         setText(b2, '사업자회원');
         setText(t2, '전체 열람');
-        if (m2t) m2t.textContent = '도매 신상 카탈로그 · 견적·샘플 · 소싱 문의 전체 열람 가능';
+        setText(m2t, '도매 신상 카탈로그 · 견적·샘플 · 소싱 문의 전체 열람 가능');
         if (mem2.className.indexOf('yh-pol-biz') < 0) mem2.className += ' yh-pol-biz';
       } else {
         setText(b2, '일반회원');
@@ -393,9 +395,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
   window.addEventListener('load', tick);
   var n = 0, iv = window.setInterval(function () { tick(); if (++n > 60) window.clearInterval(iv); }, 300);
+  var mo = null, moT = 0;
+  function safeTick() {
+    if (mo) { try { mo.disconnect(); } catch (e) {} }
+    try { tick(); } finally {
+      if (mo && document.documentElement) {
+        try { mo.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+      }
+    }
+  }
   if (window.MutationObserver && document.documentElement) {
     try {
-      var mo = new MutationObserver(function () { tick(); });
+      mo = new MutationObserver(function () {
+        if (moT) return;
+        moT = window.setTimeout(function () { moT = 0; safeTick(); }, 100);
+      });
       mo.observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}
   }
