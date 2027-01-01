@@ -403,11 +403,11 @@ html.yh-w-pc #left_menu a#yh-pc-dr-b2b {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: 4px !important;
   box-sizing: border-box !important;
-  width: calc(100% - 20px) !important;
-  margin: 10px 10px 14px !important;
-  padding: 12px 13px !important;
+  width: calc(100% - 16px) !important;
+  margin: 8px 8px 14px !important;
+  padding: 10px 10px !important;
   border-radius: 11px !important;
   border: 1.5px solid #ffd97d !important;
   background-color: #f1d9a8 !important;
@@ -459,7 +459,7 @@ html.yh-w-pc #left_menu a#yh-pc-dr-b2b::after {
 html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yh-drb-left {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px !important;
+  gap: 4px !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
   position: relative;
@@ -467,27 +467,27 @@ html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yh-drb-left {
 }
 html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yh-drb-txt {
   color: #3a1912 !important;
-  font-size: 13px !important;
+  font-size: 11.5px !important;
   font-weight: 800 !important;
-  letter-spacing: -0.4px !important;
+  letter-spacing: -0.3px !important;
   white-space: nowrap !important;
 }
 html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yh-drb-tag {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 2px 5px !important;
+  padding: 2px 4px !important;
   border-radius: 5px !important;
   background: #4e1c24 !important;
   color: #f6e7cd !important;
-  font-size: 9.5px !important;
+  font-size: 9px !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   white-space: nowrap !important;
 }
 html.yh-w-pc #left_menu a#yh-pc-dr-b2b .yh-drb-go {
   color: #561a24 !important;
-  font-size: 11px !important;
+  font-size: 9.5px !important;
   font-weight: 800 !important;
   letter-spacing: -0.3px !important;
   white-space: nowrap !important;
