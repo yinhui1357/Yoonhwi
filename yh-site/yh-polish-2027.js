@@ -889,3 +889,28 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---------- 11. 2027-01-02 PC 상세페이지 #prdInfo 전화번호 띠 모바일 동일 풀폭 래퍼 ---------- */
+(function () {
+  var NEW_NOTICE = 'https://cdn.jsdelivr.net/gh/yinhui1357/Yoonhwi@15bcaec/yh-site/detail_notice3-032.jpg';
+  function fixPhoneStrip() {
+    var box = document.getElementById('prdInfo');
+    if (!box) return;
+    var imgs = box.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var s = im.getAttribute('src') || '';
+      if (s.indexOf('detail_notice3') < 0) continue;
+      if (s !== NEW_NOTICE) im.setAttribute('src', NEW_NOTICE);
+      if (im.parentNode === box) {
+        var wrap = document.createElement('div');
+        wrap.className = 'yh-phone-strip';
+        box.insertBefore(wrap, im);
+        wrap.appendChild(im);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixPhoneStrip);
+  else fixPhoneStrip();
+  window.addEventListener('load', fixPhoneStrip);
+})();

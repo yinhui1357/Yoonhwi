@@ -685,3 +685,46 @@ html.yhwh-on #yhwh .yh-side {
 html.yhwh-on #yhwh .yh-side * {
   animation: none !important;
 }
+
+/* ---------- 11. 2027-01-02 PC 상세페이지 #prdInfo 탭·전화번호 띠 줄 분리 및 모바일 동일 전체폭 띠 ---------- */
+.xans-product-additional .tab > ul.menu {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  float: none !important;
+  clear: both !important;
+  margin: 0 auto 24px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.xans-product-additional .tab > ul.menu li {
+  float: none !important;
+}
+.xans-product-additional #prdInfo {
+  clear: both !important;
+  text-align: center !important;
+}
+.xans-product-additional #prdInfo .yh-phone-strip {
+  display: block !important;
+  width: 100% !important;
+  background: #f7f7f7 !important;
+  border-top: 1px solid #ececec !important;
+  border-bottom: 1px solid #ececec !important;
+  padding: 10px 0 !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  clear: both !important;
+  box-sizing: border-box !important;
+}
+.xans-product-additional #prdInfo > img,
+.xans-product-additional #prdInfo img[src*="detail_notice3"] {
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  width: min(100%, 960px) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
