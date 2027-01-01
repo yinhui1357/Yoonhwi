@@ -170,6 +170,7 @@
       label: '여성가방',
       cate: 24,
       subs: [
+        ['전체', 24, 1],
         ['크로스백', 30],
         ['토트백', 31],
         ['숄더백', 29],
@@ -184,6 +185,7 @@
       label: '남성가방',
       cate: 132,
       subs: [
+        ['전체', 132, 1],
         ['숄더백', 150],
         ['크로스백', 151],
         ['남성백팩', 155],
@@ -195,20 +197,21 @@
       key: 'charm',
       label: '백참·키링',
       cate: 25,
+      hideBags: 1,
+      emptyMsg: '등록된 인형 상품이 없습니다.',
       subs: [
-        ['여성가방', 32],
-        ['남성가방', 52],
-        ['전체 보기', 25, 1]
+        ['인형', 25]
       ]
     },
     {
       key: 'acc',
       label: '가죽소품',
       cate: 133,
+      hideBags: 1,
+      emptyMsg: '등록된 가죽소품 상품이 없습니다.',
       subs: [
-        ['악세사리', 158],
-        ['동전지갑', 163],
-        ['전체 보기', 133, 1]
+        ['키링', 25],
+        ['악세사리', 158]
       ]
     }
   ];
@@ -218,6 +221,8 @@
   function renderColSub(key) {
     var subBox = document.getElementById('yh-col-sub');
     var nav = document.getElementById('yh-col-nav');
+    var sec = document.getElementById('yh-all-bags');
+    var emptyEl = document.getElementById('yh-col-empty');
     if (!subBox || !nav) return;
     var btns = nav.querySelectorAll('.yh-col-main-btn');
     for (var i = 0; i < btns.length; i++) {
@@ -228,6 +233,8 @@
     if (!key) {
       subBox.classList.remove('is-open');
       subBox.innerHTML = '';
+      if (sec) sec.classList.remove('yh-hide-bags');
+      if (emptyEl) emptyEl.textContent = '';
       return;
     }
     var cat = null;
@@ -243,6 +250,22 @@
     }
     subBox.innerHTML = html;
     subBox.classList.add('is-open');
+    if (sec) {
+      if (cat.hideBags) {
+        sec.classList.add('yh-hide-bags');
+        if (!emptyEl) {
+          emptyEl = document.createElement('div');
+          emptyEl.id = 'yh-col-empty';
+          var grid = document.getElementById('yh-allbags-grid') || sec.querySelector('.yh-clean-grid');
+          if (grid && grid.parentNode) grid.parentNode.insertBefore(emptyEl, grid);
+          else sec.appendChild(emptyEl);
+        }
+        emptyEl.textContent = cat.emptyMsg || '등록된 상품이 없습니다.';
+      } else {
+        sec.classList.remove('yh-hide-bags');
+        if (emptyEl) emptyEl.textContent = '';
+      }
+    }
   }
 
   function buildCollectionNav() {
