@@ -78,13 +78,22 @@
           setText(mem.querySelector('.yh-mem-p1'), '도매 신상 카탈로그 · 주문제작 견적 · 소싱 문의 전체 열람 가능');
           setText(mem.querySelector('.yh-mem-p2'), '사업자 회원 인증 완료 · 도매 단가 1:1 안내');
           var p3 = mem.querySelector('.yh-mem-p3');
-          setText(p3, '사업자등록증 확인 완료 · 사업자회원(도매)');
+          if (p3) {
+            if (p3.getAttribute('data-yh-upd') !== '1') p3.setAttribute('data-yh-upd', '1');
+            if (p3.getAttribute('data-yh-copy') !== 'v3') p3.setAttribute('data-yh-copy', 'v3');
+            setText(p3, '※ 사업자등록증 확인 완료 · 도매 회원');
+          }
         } else {
           setText(b, '일반회원');
           setText(tg, '일부 잠금');
           if (ic) { if (ic.getAttribute('data-s') !== 'lock') { ic.innerHTML = IC_LOCK; ic.setAttribute('data-s', 'lock'); } }
           if (mem.className.indexOf(' yh-pol-biz') >= 0) mem.className = mem.className.replace(/\s*yh-pol-biz/g, '');
           setText(mem.querySelector('.yh-mem-p2'), '사업자 회원가입 시 즉시 전체 열람');
+          var p3g = mem.querySelector('.yh-mem-p3');
+          if (p3g) {
+            if (p3g.getAttribute('data-yh-upd') !== '1') p3g.setAttribute('data-yh-upd', '1');
+            if (p3g.getAttribute('data-yh-copy') !== 'v3') p3g.setAttribute('data-yh-copy', 'v3');
+          }
         }
         if (!ic) {
           ic = document.createElement('span');
@@ -107,6 +116,10 @@
       if (isBiz) {
         setText(b2, '사업자회원');
         setText(t2, '전체 열람');
+        if (m2t) {
+          if (m2t.getAttribute('data-yh-upd') !== '1') m2t.setAttribute('data-yh-upd', '1');
+          if (m2t.getAttribute('data-yh-copy') !== 'v3') m2t.setAttribute('data-yh-copy', 'v3');
+        }
         setText(m2t, '도매 신상 카탈로그 · 견적·샘플 · 소싱 문의 전체 열람 가능');
         if (mem2.className.indexOf('yh-pol-biz') < 0) mem2.className += ' yh-pol-biz';
       } else {

@@ -651,3 +651,37 @@ html body:not(#yh-never):not(:has(.xans-product-detail)) .ec-base-product.typeDe
     box-sizing: border-box !important;
   }
 }
+
+/* ---------- 9. 2027-01-02 상세페이지 네이버페이 비활성 회색 버튼 숨김 (PC·모바일 공통) ---------- */
+#NaverChk_Button,
+[id^="NC_ID_"],
+.npay_storebtn_bx,
+div[class*="npay_type_"],
+.xans-product-action #NaverChk_Button,
+.xans-product-action .npay_storebtn_bx {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* ---------- 10. 2027-01-02 도매관 좌측 사이드바 떨림 완전 제거 (sticky + overflow-x 충돌 방지) ---------- */
+html.yhwh-on,
+html.yhwh-on body {
+  overflow-anchor: none !important;
+}
+html.yhwh-on #yhwh .yh-side {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  will-change: auto !important;
+  transition: none !important;
+  animation: none !important;
+}
+html.yhwh-on #yhwh .yh-side * {
+  animation: none !important;
+}
