@@ -71,7 +71,7 @@ html.yh-order-page #mCafe24Order .checkNone .check label { margin: 0 !important;
 /* ---------- 3. mobile home : floating icon stack clears 가죽소품 quick icon ---------- */
 html.yh-w-mo.yh-home-page #container .icon_set,
 html.yh-w-mo.yh-home-page .icon_set {
-  bottom: calc(var(--yh-tbb-h, 81px) + var(--yh-tbb-fix, 0px) + 2px) !important;
+  bottom: calc(var(--yh-tbb-h, 81px) + var(--yh-tbb-fix, 0px) + 36px) !important;
   right: 6px !important;
   -webkit-transform: scale(.82);
   transform: scale(.82);
