@@ -291,10 +291,47 @@
     }
   }
 
+  /* ---------- PC only : move '사업자 로그인' right next to '도매·주문제작 B2B' pill (B2B stays put!) ---------- */
+  function movePcBizNextToB2B() {
+    if (/^m\./.test(location.hostname)) return;
+    var cats = document.getElementById('yh-pb-cats');
+    if (!cats) return;
+    var b2bLi = cats.querySelector('li.yhwh-navli:not(.yhwh-bizli)');
+    if (!b2bLi) return;
+    var right = document.getElementById('yh-pb-right');
+    var bizLi = cats.querySelector('li.yhwh-bizli');
+    if (isLoggedIn()) {
+      if (bizLi && bizLi.parentNode) bizLi.parentNode.removeChild(bizLi);
+      return;
+    }
+    var bizA = (bizLi && bizLi.querySelector('a.yhwh-pc-biz')) || (right && right.querySelector('a.yhwh-pc-biz'));
+    if (!bizA) return;
+    if (!bizLi) {
+      bizLi = document.createElement('li');
+      bizLi.className = 'yhwh-navli yhwh-bizli';
+      if (b2bLi.nextSibling) cats.insertBefore(bizLi, b2bLi.nextSibling);
+      else cats.appendChild(bizLi);
+    } else if (bizLi.previousSibling !== b2bLi) {
+      if (b2bLi.nextSibling) cats.insertBefore(bizLi, b2bLi.nextSibling);
+      else cats.appendChild(bizLi);
+    }
+    if (bizA.parentNode !== bizLi) {
+      bizLi.appendChild(bizA);
+    }
+    if (bizA.className.indexOf('yhwh-biz-twin') < 0) {
+      bizA.className += ' yhwh-biz-twin';
+    }
+    bizA.setAttribute('href', '/member/login.html?yhbiz=1');
+    if (!bizA.textContent || bizA.textContent.trim().indexOf('사업자') < 0) {
+      bizA.textContent = '사업자 로그인';
+    }
+  }
+
   /* ---------- tick ---------- */
   function tick() {
     try { fixJoinResult(); } catch (e) {}
     try { buildCollectionNav(); } catch (e) {}
+    try { movePcBizNextToB2B(); } catch (e) {}
     try {
       var w = document.getElementById('yhwh');
       if (w) {
