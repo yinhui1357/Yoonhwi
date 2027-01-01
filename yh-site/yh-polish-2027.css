@@ -133,34 +133,36 @@ html.yh-member-page a[href*="facebook"][onclick*="snsLogin"] { display: none !im
   0%   { background-position: 150% 0; }
   100% { background-position: -60% 0; }
 }
-/* Mobile home top pill bar · Mobile ≡ drawer · PC header */
-#header nav.xans-layout-mobilenavigation a[href*="/member/login.html"],
-#header nav.xans-layout-mobilenavigation a[href*="/member/agreement.html"],
-#header nav.xans-layout-mobilenavigation a[href*="/member/join.html"],
-#header nav.xans-layout-mobilenavigation a[href*="/myshop/order/list.html"],
-#aside a.btnLogin,
-#aside a.btnJoin,
-#aside .xans-myshop-main a[href*="/myshop/order/list.html"],
-#yh-pb-right a[href*="/member/login.html"],
-#yh-pb-right a[href*="/member/join.html"],
-#yh-pb-right a[href*="/member/agreement.html"],
-#yh-pb-right a[href*="/myshop/order/list.html"] {
+/* High specificity so Cafe24 inline dark pill styles never override champagne gold + espresso text */
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/login.html"],
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/agreement.html"],
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/join.html"],
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/myshop/order/list.html"],
+html body #aside p.member a.btnLogin,
+html body #aside p.member a.btnJoin,
+html body #aside .xans-myshop-main a.orderList[href*="/myshop/order/list.html"],
+html body #yh-pb-right a[href*="/member/login.html"],
+html body #yh-pb-right a[href*="/member/join.html"],
+html body #yh-pb-right a[href*="/member/agreement.html"],
+html body #yh-pb-right a[href*="/myshop/order/list.html"],
+html body #yh-col-nav .yh-col-main-btn {
   position: relative !important;
   overflow: visible !important;
   isolation: isolate;
   border-radius: 999px !important;
   border: 1px solid #ffd97d !important;
-  background: linear-gradient(180deg, #fbf0d8 0%, #f1d9a8 52%, #e8ca94 100%) !important;
+  background-color: #f1d9a8 !important;
+  background-image: linear-gradient(180deg, #fbf0d8 0%, #f1d9a8 52%, #e8ca94 100%) !important;
   color: #3a1912 !important;
   font-weight: 800 !important;
   text-shadow: none !important;
   animation: yhAuthNeon 1.1s ease-in-out infinite !important;
 }
 /* PC header compact pill spacing so 1280px stays overlap-free */
-#yh-pb-right a[href*="/member/login.html"],
-#yh-pb-right a[href*="/member/join.html"],
-#yh-pb-right a[href*="/member/agreement.html"],
-#yh-pb-right a[href*="/myshop/order/list.html"] {
+html body #yh-pb-right a[href*="/member/login.html"],
+html body #yh-pb-right a[href*="/member/join.html"],
+html body #yh-pb-right a[href*="/member/agreement.html"],
+html body #yh-pb-right a[href*="/myshop/order/list.html"] {
   padding: 4px 9px !important;
   margin: 0 2px !important;
   display: inline-flex !important;
@@ -168,17 +170,18 @@ html.yh-member-page a[href*="facebook"][onclick*="snsLogin"] { display: none !im
   line-height: 1.2 !important;
   white-space: nowrap !important;
 }
-#header nav.xans-layout-mobilenavigation a[href*="/member/login.html"]::after,
-#header nav.xans-layout-mobilenavigation a[href*="/member/agreement.html"]::after,
-#header nav.xans-layout-mobilenavigation a[href*="/member/join.html"]::after,
-#header nav.xans-layout-mobilenavigation a[href*="/myshop/order/list.html"]::after,
-#aside a.btnLogin::after,
-#aside a.btnJoin::after,
-#aside .xans-myshop-main a[href*="/myshop/order/list.html"]::after,
-#yh-pb-right a[href*="/member/login.html"]::after,
-#yh-pb-right a[href*="/member/join.html"]::after,
-#yh-pb-right a[href*="/member/agreement.html"]::after,
-#yh-pb-right a[href*="/myshop/order/list.html"]::after {
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/login.html"]::after,
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/agreement.html"]::after,
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/member/join.html"]::after,
+html body #header nav.xans-layout-mobilenavigation ul li a[href*="/myshop/order/list.html"]::after,
+html body #aside p.member a.btnLogin::after,
+html body #aside p.member a.btnJoin::after,
+html body #aside .xans-myshop-main a.orderList[href*="/myshop/order/list.html"]::after,
+html body #yh-pb-right a[href*="/member/login.html"]::after,
+html body #yh-pb-right a[href*="/member/join.html"]::after,
+html body #yh-pb-right a[href*="/member/agreement.html"]::after,
+html body #yh-pb-right a[href*="/myshop/order/list.html"]::after,
+html body #yh-col-nav .yh-col-main-btn::after {
   content: "" !important;
   position: absolute !important;
   left: 0; top: 0; right: 0; bottom: 0;
@@ -206,4 +209,116 @@ html.yh-member-page a[href*="facebook"][onclick*="snsLogin"] { display: none !im
 }
 /* keep +3,000P badge sitting cleanly above the sparkling JOIN button */
 .yh-join-p-badge { z-index: 30 !important; }
+
+/* ---------- 9. 전체 컬렉션 : · 71 / 설명 / 기존 전체 칩 제거 + 반짝임 4버튼 & 서브 메뉴 ---------- */
+#yh-allbags-count,
+#yh-allbags-sub,
+#yh-allbags-chips { display: none !important; }
+#yh-col-nav {
+  width: 100%;
+  max-width: 720px;
+  margin: 12px auto 14px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+#yh-col-nav .yh-col-main-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+}
+#yh-col-nav .yh-col-main-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px;
+  min-height: 40px;
+  padding: 9px 4px !important;
+  font-size: 12.5px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit !important;
+}
+#yh-col-nav .yh-col-main-btn .yh-col-arr {
+  font-size: 9px;
+  opacity: 0.72;
+  transition: transform .18s ease;
+  display: inline-block;
+  margin-left: 1px;
+}
+#yh-col-nav .yh-col-main-btn.is-open .yh-col-arr {
+  transform: rotate(180deg);
+}
+#yh-col-nav .yh-col-main-btn.is-open {
+  outline: 2px solid #561a24 !important;
+  outline-offset: 1px;
+}
+/* 4각 별 반짝임 (B2B 바 동일) */
+#yh-col-nav .yh-col-main-btn .yhwh-b2b-star {
+  position: absolute;
+  width: 10px; height: 10px;
+  pointer-events: none;
+  background: radial-gradient(circle,#ffffff 0%,#fff6d5 38%,#ffd97d 62%,rgba(255,217,125,0) 74%);
+  -webkit-clip-path: polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);
+  clip-path: polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);
+  opacity: 0;
+  animation: yhwhB2BStar 1.1s ease-in-out infinite !important;
+  z-index: 4;
+}
+#yh-col-nav .yh-col-main-btn .yhwh-b2b-star.s1 { left: -3px; top: -4px; animation-duration: 1.05s; animation-delay: 0s; }
+#yh-col-nav .yh-col-main-btn .yhwh-b2b-star.s2 { right: -3px; bottom: -4px; width: 11px; height: 11px; animation-duration: 1.25s; animation-delay: .45s; }
+/* Sub-category drawer row */
+#yh-col-sub {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 12px 0 2px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: #fbf6ee;
+  border: 1px solid #e6d5b8;
+  box-shadow: 0 3px 10px rgba(48,25,18,0.06);
+}
+#yh-col-sub.is-open { display: flex; }
+#yh-col-sub a.yh-col-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff !important;
+  border: 1px solid #cbb189 !important;
+  color: #3a1912 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(48,25,18,0.06);
+  font-family: inherit !important;
+}
+#yh-col-sub a.yh-col-sub-btn:active,
+#yh-col-sub a.yh-col-sub-btn:hover {
+  background: #3a1912 !important;
+  color: #f6e7cd !important;
+  border-color: #3a1912 !important;
+}
+#yh-col-sub a.yh-col-sub-btn.is-all {
+  background: #561a24 !important;
+  border-color: #561a24 !important;
+  color: #f6e7cd !important;
+}
+@media (min-width: 768px) {
+  #yh-col-nav { max-width: 760px; margin: 16px auto 18px; }
+  #yh-col-nav .yh-col-main-row { gap: 12px; }
+  #yh-col-nav .yh-col-main-btn { min-height: 44px; font-size: 14.5px !important; padding: 10px 14px !important; }
+  #yh-col-sub a.yh-col-sub-btn { font-size: 13.5px !important; padding: 8px 16px; }
+}
 

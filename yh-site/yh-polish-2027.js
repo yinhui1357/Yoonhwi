@@ -156,9 +156,145 @@
     }
   }
 
+  /* ---------- 전체 컬렉션 : · 71 / 설명 / 기존 전체 칩 제거 + 4버튼 반짝임 & 서브 카테고리 펼침 ---------- */
+  var COL_CATS = [
+    {
+      key: 'women',
+      label: '여성가방',
+      cate: 24,
+      subs: [
+        ['크로스백', 30],
+        ['토트백', 31],
+        ['숄더백', 29],
+        ['클러치백', 107],
+        ['백팩', 117],
+        ['미니백', 43],
+        ['지갑', 162]
+      ]
+    },
+    {
+      key: 'men',
+      label: '남성가방',
+      cate: 132,
+      subs: [
+        ['숄더백', 150],
+        ['크로스백', 151],
+        ['남성백팩', 155],
+        ['남성서류가방', 152],
+        ['남성클러치백', 153]
+      ]
+    },
+    {
+      key: 'charm',
+      label: '백참·키링',
+      cate: 25,
+      subs: [
+        ['여성가방', 32],
+        ['남성가방', 52],
+        ['전체 보기', 25, 1]
+      ]
+    },
+    {
+      key: 'acc',
+      label: '가죽소품',
+      cate: 133,
+      subs: [
+        ['악세사리', 158],
+        ['동전지갑', 163],
+        ['전체 보기', 133, 1]
+      ]
+    }
+  ];
+
+  var activeColKey = '';
+
+  function renderColSub(key) {
+    var subBox = document.getElementById('yh-col-sub');
+    var nav = document.getElementById('yh-col-nav');
+    if (!subBox || !nav) return;
+    var btns = nav.querySelectorAll('.yh-col-main-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var isOn = btns[i].getAttribute('data-col-key') === key;
+      btns[i].classList.toggle('is-open', isOn);
+      btns[i].setAttribute('aria-expanded', isOn ? 'true' : 'false');
+    }
+    if (!key) {
+      subBox.classList.remove('is-open');
+      subBox.innerHTML = '';
+      return;
+    }
+    var cat = null;
+    for (var j = 0; j < COL_CATS.length; j++) {
+      if (COL_CATS[j].key === key) { cat = COL_CATS[j]; break; }
+    }
+    if (!cat) return;
+    var html = '';
+    for (var k = 0; k < cat.subs.length; k++) {
+      var item = cat.subs[k];
+      var cls = item[2] ? 'yh-col-sub-btn is-all' : 'yh-col-sub-btn';
+      html += '<a class="' + cls + '" href="/product/list.html?cate_no=' + item[1] + '">' + item[0] + '</a>';
+    }
+    subBox.innerHTML = html;
+    subBox.classList.add('is-open');
+  }
+
+  function buildCollectionNav() {
+    var titleEl = document.getElementById('yh-allbags-title');
+    if (!titleEl) return;
+    /* Strip · 71 text/span safely */
+    var cntEl = document.getElementById('yh-allbags-count');
+    if (cntEl && cntEl.textContent !== '') cntEl.textContent = '';
+    var subEl = document.getElementById('yh-allbags-sub');
+    if (subEl && subEl.textContent !== '') subEl.textContent = '';
+    var nd = titleEl.childNodes;
+    for (var i = 0; i < nd.length; i++) {
+      if (nd[i].nodeType === 3 && nd[i].nodeValue.indexOf('·') >= 0) {
+        nd[i].nodeValue = '전체 컬렉션';
+      }
+    }
+    if (document.getElementById('yh-col-nav')) return;
+    var head = titleEl.parentNode;
+    if (!head) return;
+    var nav = document.createElement('div');
+    nav.id = 'yh-col-nav';
+    var row = document.createElement('div');
+    row.className = 'yh-col-main-row';
+    for (var c = 0; c < COL_CATS.length; c++) {
+      var cat = COL_CATS[c];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'yh-col-main-btn';
+      btn.setAttribute('data-col-key', cat.key);
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span>' + cat.label + '</span><span class="yh-col-arr" aria-hidden="true">▼</span>'
+        + '<span class="yhwh-b2b-star s1" aria-hidden="true"></span>'
+        + '<span class="yhwh-b2b-star s2" aria-hidden="true"></span>';
+      (function (k) {
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          activeColKey = (activeColKey === k) ? '' : k;
+          renderColSub(activeColKey);
+        });
+      })(cat.key);
+      row.appendChild(btn);
+    }
+    var subBox = document.createElement('div');
+    subBox.id = 'yh-col-sub';
+    subBox.setAttribute('role', 'region');
+    subBox.setAttribute('aria-label', '세부 카테고리');
+    nav.appendChild(row);
+    nav.appendChild(subBox);
+    if (head.nextSibling) {
+      head.parentNode.insertBefore(nav, head.nextSibling);
+    } else {
+      head.parentNode.appendChild(nav);
+    }
+  }
+
   /* ---------- tick ---------- */
   function tick() {
     try { fixJoinResult(); } catch (e) {}
+    try { buildCollectionNav(); } catch (e) {}
     try {
       var w = document.getElementById('yhwh');
       if (w) {
