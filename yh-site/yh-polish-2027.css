@@ -889,3 +889,92 @@ html.yhwh-on #yhwh .yh-side * {
   html.yh-pcw-on #yh-pc-wide .yh-pcw-prev { left: 12px; }
   html.yh-pcw-on #yh-pc-wide .yh-pcw-next { right: 12px; }
 }
+
+/* ---------- 13. 2027-01-02 아이폰·태블릿 PC보기: 하단 갈색 띠 푸터 밑 배치 + 상단 메뉴 전체 노출 ---------- */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  html.yh-w-pc #yh-bottom-band {
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+  }
+  html.yh-w-pc:not(.yh-has-tabbar) div#yh-live-clock {
+    bottom: 16px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1180px) {
+  html.yh-w-pc #yh-pb-bar {
+    height: auto !important;
+    min-height: 58px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    row-gap: 6px !important;
+    padding: 14px 16px 8px !important;
+    overflow: visible !important;
+  }
+  html.yh-w-pc #yh-pb-right {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+  }
+  html.yh-w-pc #yh-pb-left {
+    order: 2 !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    justify-content: center !important;
+    border-top: 1px solid #efe7dd !important;
+    padding-top: 6px !important;
+  }
+  html.yh-w-pc #yh-pb-btn {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    margin-right: 6px !important;
+    gap: 5px !important;
+  }
+  html.yh-w-pc #yh-pb-btn span {
+    width: 20px !important;
+    height: 2px !important;
+  }
+  html.yh-w-pc #yh-pb-cats {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    row-gap: 6px !important;
+    column-gap: 2px !important;
+    overflow: visible !important;
+  }
+  html.yh-w-pc #yh-pb-cats li + li::before {
+    margin: 0 6px !important;
+    height: 12px !important;
+  }
+  html.yh-w-pc #yh-pb-cats li a {
+    font-size: 12px !important;
+    padding: 4px 2px !important;
+    letter-spacing: -0.4px !important;
+  }
+  html.yh-w-pc #yh-pb-cats li.yhwh-navli a.yhwh-navpill,
+  html.yh-w-pc #yh-pb-cats li.yhwh-bizli a.yhwh-biz-twin {
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    margin-left: 4px !important;
+  }
+}
