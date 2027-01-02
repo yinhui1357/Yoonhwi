@@ -978,3 +978,62 @@ html.yhwh-on #yhwh .yh-side * {
     margin-left: 4px !important;
   }
 }
+
+/* ---------- 14. 2027-01-02 태블릿 푸터 오른쪽 흰 공간·주소 nowrap 튀어나옴 완전 제거 ---------- */
+@media (max-width: 1180px) {
+  html.yh-ft-ready #footer,
+  html.yh-ft-ready #footer > .inner,
+  html.yh-ft-ready #yh-lux-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-inner,
+  html.yh-ft-ready #yh-lux-footer .yhf-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-col {
+    min-width: 0 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-info-list li {
+    grid-template-columns: 74px minmax(0, 1fr) !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-info-list li:last-child span:last-child {
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-grid {
+    gap: 16px !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-col + .yhf-col {
+    padding-left: 16px !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-phone {
+    font-size: 22px !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-bank-num {
+    font-size: 16.5px !important;
+  }
+  html.yh-ft-ready #yh-lux-footer .yhf-info-list li {
+    font-size: 11.5px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.yh-w-pc #wrap,
+  html.yh-w-pc #container,
+  html.yh-w-pc #contents,
+  html.yh-w-pc section#main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
