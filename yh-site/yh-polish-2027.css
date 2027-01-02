@@ -906,85 +906,111 @@ html.yhwh-on #yhwh .yh-side * {
     margin: 0 !important;
     z-index: 1 !important;
   }
+  html.yh-w-pc:not(.yh-has-tabbar) body div#yh-live-clock,
   html.yh-w-pc:not(.yh-has-tabbar) div#yh-live-clock {
     bottom: 16px !important;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1180px) {
-  html.yh-w-pc.yh-pb-ready #container {
-    padding-top: 282px !important;
+@media (min-width: 768px) and (max-width: 960px) {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-logo-a img {
+    height: 50px !important;
+    max-width: 230px !important;
   }
-  html.yh-w-pc #yh-pb-bar {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-search {
+    width: 168px !important;
+    right: 16px !important;
+  }
+  html.yh-w-pc.yh-pb-ready body #yh-weather-widget {
+    left: 12px !important;
+    width: 104px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1180px) {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-bar {
     height: auto !important;
-    min-height: 92px !important;
+    min-height: 86px !important;
     max-width: 100% !important;
+    background: #fdfbf9 !important;
     box-sizing: border-box !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
     row-gap: 6px !important;
-    padding: 8px 16px 8px !important;
+    padding: 8px 12px 8px !important;
     overflow: visible !important;
   }
-  html.yh-w-pc #yh-pb-right {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-right {
     order: 1 !important;
     flex: 1 1 100% !important;
     width: 100% !important;
-    margin-left: auto !important;
-    gap: 8px !important;
+    margin-left: 0 !important;
+    gap: 6px !important;
     max-width: 100% !important;
     flex-wrap: wrap !important;
     justify-content: flex-end !important;
+    background: #fdfbf9 !important;
   }
-  html.yh-w-pc #yh-pb-left {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-left {
     order: 2 !important;
     flex: 1 1 100% !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
+    background: #fdfbf9 !important;
     overflow: visible !important;
     justify-content: center !important;
+    align-items: center !important;
     border-top: 1px solid #efe7dd !important;
-    padding-top: 6px !important;
+    padding: 6px 0 0 !important;
   }
-  html.yh-w-pc #yh-pb-btn {
-    width: 34px !important;
-    height: 34px !important;
-    flex: 0 0 34px !important;
-    margin-right: 6px !important;
+  html.yh-w-pc.yh-pb-ready body #yh-pb-btn {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    margin-right: 4px !important;
     gap: 5px !important;
   }
-  html.yh-w-pc #yh-pb-btn span {
-    width: 20px !important;
+  html.yh-w-pc.yh-pb-ready body #yh-pb-btn span {
+    width: 19px !important;
     height: 2px !important;
   }
-  html.yh-w-pc #yh-pb-cats {
+  html.yh-w-pc.yh-pb-ready body #yh-pb-cats {
     display: flex !important;
+    flex: 0 1 auto !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
-    max-width: 100% !important;
+    max-width: calc(100% - 38px) !important;
     box-sizing: border-box !important;
-    row-gap: 6px !important;
-    column-gap: 2px !important;
+    row-gap: 4px !important;
+    column-gap: 1px !important;
     overflow: visible !important;
   }
-  html.yh-w-pc #yh-pb-cats li + li::before {
-    margin: 0 6px !important;
-    height: 12px !important;
+  html.yh-w-pc.yh-pb-ready body #yh-pb-cats li + li::before {
+    margin: 0 4px !important;
+    height: 11px !important;
   }
-  html.yh-w-pc #yh-pb-cats li a {
-    font-size: 12px !important;
-    padding: 4px 2px !important;
-    letter-spacing: -0.4px !important;
-  }
-  html.yh-w-pc #yh-pb-cats li.yhwh-navli a.yhwh-navpill,
-  html.yh-w-pc #yh-pb-cats li.yhwh-bizli a.yhwh-biz-twin {
-    height: 28px !important;
-    padding: 0 8px !important;
+  html.yh-w-pc.yh-pb-ready body #yh-pb-cats li a {
     font-size: 11px !important;
-    margin-left: 4px !important;
+    padding: 3px 1px !important;
+    letter-spacing: -0.5px !important;
+  }
+  html.yh-w-pc.yh-pb-ready body #yh-pb-cats li.yhwh-navli a.yhwh-navpill,
+  html.yh-w-pc.yh-pb-ready body #yh-pb-cats li.yhwh-bizli a.yhwh-biz-twin {
+    height: 26px !important;
+    padding: 0 7px !important;
+    font-size: 10.5px !important;
+    margin-left: 3px !important;
+  }
+  html.yh-w-pc.yh-pb-ready body #container {
+    padding-top: 268px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 799px) {
+  html.yh-w-pc.yh-pb-ready body #container {
+    padding-top: 296px !important;
   }
 }
 
