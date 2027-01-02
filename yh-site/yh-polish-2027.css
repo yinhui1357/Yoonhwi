@@ -892,12 +892,17 @@ html.yhwh-on #yhwh .yh-side * {
 
 /* ---------- 13. 2027-01-02 아이폰·태블릿 PC보기: 하단 갈색 띠 푸터 밑 배치 + 상단 메뉴 전체 노출 ---------- */
 @media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  html.yh-w-pc.yh-pb-ready body div#yh-bottom-band,
+  html.yh-w-pc body div#yh-bottom-band,
+  html.yh-w-pc.yh-pb-ready #yh-bottom-band,
   html.yh-w-pc #yh-bottom-band {
     position: relative !important;
     left: 0 !important;
     right: 0 !important;
     bottom: auto !important;
+    top: auto !important;
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
     z-index: 1 !important;
   }
@@ -907,23 +912,27 @@ html.yhwh-on #yhwh .yh-side * {
 }
 
 @media (min-width: 768px) and (max-width: 1180px) {
+  html.yh-w-pc.yh-pb-ready #container {
+    padding-top: 282px !important;
+  }
   html.yh-w-pc #yh-pb-bar {
     height: auto !important;
-    min-height: 58px !important;
+    min-height: 92px !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: flex-end !important;
     row-gap: 6px !important;
-    padding: 14px 16px 8px !important;
+    padding: 8px 16px 8px !important;
     overflow: visible !important;
   }
   html.yh-w-pc #yh-pb-right {
     order: 1 !important;
-    flex: 0 0 auto !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
     margin-left: auto !important;
-    gap: 6px !important;
+    gap: 8px !important;
     max-width: 100% !important;
     flex-wrap: wrap !important;
     justify-content: flex-end !important;
